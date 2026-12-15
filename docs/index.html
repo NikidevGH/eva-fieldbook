@@ -733,7 +733,7 @@ function selInfo(){const s=window.getSelection();if(!s||s.isCollapsed||!s.rangeC
   const rects=[...r.getClientRects()].filter(x=>x.width>0);const rect=rects.length?rects[rects.length-1]:r.getBoundingClientRect();
   const first=rects.length?rects[0]:rect;
   return{text:text.slice(0,2000),rect,first,ctx:ctxOf(r.startContainer)};}
-const pop=$('#tp-pop'),chat=$('#tp-chat'),log=$('#chatlog'),question=$('textarea'),api='https://ib.72-56-98-139.sslip.io/eva-lesson/',publicURL='https://nikidevgh.github.io/eva-fieldbook/';
+const pop=$('#tp-pop'),chat=$('#tp-chat'),log=$('#chatlog'),question=$('#tp-chat textarea'),api='https://ib.72-56-98-139.sslip.io/eva-lesson/',publicURL='https://nikidevgh.github.io/eva-fieldbook/';
 let selected=null,delay,anchor='',quote='',turns=[],pending=false;
 function ctxOf(node){
  const el=node.nodeType===1?node:node.parentElement;

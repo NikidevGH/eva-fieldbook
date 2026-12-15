@@ -89,10 +89,13 @@ def check(b,w,live=False):
     assert q('#tp-chat').is_visible()
     assert 'RAG' in q('#quote').inner_text()
     if live:
-        q('textarea').fill('Зачем мне как владельцу продукта проверять источник ответа на заявку о втором мониторе?')
+        q('#tp-chat textarea').fill('Зачем мне как владельцу продукта проверять источник ответа на заявку о втором мониторе?')
         with pg.expect_response(lambda r:r.url.endswith('/ask') and r.request.method=='POST',timeout=120000) as res:
             q('#send').click()
         response=res.value
+        import json
+        sent=json.loads(response.request.post_data)
+        assert sent['question'].startswith('Зачем мне как') and 'Локальная заметка' not in response.request.post_data
         print(response.status,flush=True)
         assert response.ok
         data=response.json()
