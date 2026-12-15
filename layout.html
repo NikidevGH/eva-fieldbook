@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="ru"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="referrer" content="no-referrer"><meta name="robots" content="noindex,nofollow">
+<title>Агенты EVA · Практикум для Product Owner</title>
+<style>{{css}}</style></head>
+<body>
+<header><div class="bar"><button id="menu" aria-label="Оглавление" aria-expanded="false">☰</button><a class="brand" href="#start"><svg viewBox="0 0 34 34" width="31" aria-hidden="true"><rect width="34" height="34" rx="9" fill="#2458df"/><path d="M7 12 L17 7 27 12 17 17Z M7 17l10 5 10-5 M7 22l10 5 10-5" fill="none" stroke="white" stroke-width="2.2" stroke-linejoin="round"/></svg> EVA<span> / </span>Практикум</a><div class="spacer"></div><button id="size" aria-label="Размер шрифта">Аа</button><button id="theme" aria-label="Темная тема">◐</button><button id="ask">✦ Спросить Astra</button></div><i id="scroll"></i></header>
+<div id="shade" hidden></div>
+<div class="shell">
+<aside><div class="state"><b>Мой прогресс</b><span id="counter"></span><progress max="14" value="0"></progress></div>
+<input type="search" placeholder="Поиск по курсу" id="find" aria-label="Поиск по курсу"><div id="results" hidden></div>
+<nav><a href="#start"><span>◇</span>План на сутки</a>{{nav}}</nav></aside>
+<main id="start">
+<div class="hero">
+<small>ZeBrains &nbsp; / &nbsp; Product Owner</small>
+<h1>AI-агенты<br>и их безопасность</h1>
+<p>От первого запроса до запуска в компании. Разбираем платформу EVA на примере одного счета за гостиницу.</p>
+<svg class="art" viewBox="0 0 250 250" aria-hidden="true">
+<defs><pattern id="grid" patternUnits="userSpaceOnUse" width="18" height="18"><circle fill="#7293ee" r="1.2" cx="4" cy="4"/></pattern><g id="layer"><path d="M19 122 125 67 231 122v9L125 188 19 131Z" fill="#153798" stroke="#92bbff"/><path d="M19 122 125 67 231 122 125 179Z" fill="#315ce5" stroke="#b6ceff"/></g></defs>
+<rect width="250" height="250" fill="url(#grid)" opacity=".55"/>
+<use href="#layer" y="46"/><use href="#layer" y="3"/><use href="#layer" y="-40"/>
+<path d="M680 680M35 92v88M215 92v88M125 140v86" stroke="#a9ffda" stroke-dasharray="4 4" class="flow"/>
+<g fill="#8df3c5"><circle cx="35" cy="162" r="5"/><circle cx="215" cy="118" r="5"/><circle cx="125" cy="182" r="5"/></g>
+<path d="M125 16c10 9 23 14 35 15v31q0 32-35 47-35-15-35-47V31q20-2 35-15Z" stroke="#defbea" stroke-width="2" fill="#9cf6ca"/>
+<path d="M109 59l11 12 22-24" stroke="#124387" fill="none" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+<div class="meta">14 глав <i></i> 5 практикумов <i></i> {{duration}}</div>
+<a id="resume" href="#ch1">Начать с первой главы ›</a></div>
+<div class="intro"><small>План на сутки</small><h2>Как пройти курс</h2>
+<p>Время у глав включает практику. Выдели незнакомое слово или целый абзац и нажми <b>«Спросить Astra»</b>. На телефоне удерживай слово. Можно открыть чат кнопкой в шапке и задать вопрос по главе.</p>
+<div class="plan">
+<a href="#ch1"><b>09:00</b><span>Основы и первый агент<em>Главы 1-4 · разбор счета</em></span></a>
+<a href="#ch5"><b>11:20</b><span>Интеграции и поиск<em>Главы 5-6 · MCP и RAG</em></span></a>
+<a href="#ch7"><b>13:30</b><span>Доступ и качество<em>Главы 7-9 · защита и выпуск</em></span></a>
+<a href="#ch10"><b>15:50</b><span>От встречи до контракта<em>Главы 10-12 · расчет и три кейса</em></span></a>
+<a href="#ch13"><b>18:30</b><span>Репетиция вслух<em>Глава 13 · вопросы команды</em></span></a>
+<a href="#ch14"><b>08:00</b><span>Утром после сна<em>Глава 14 · проверка за 15 минут</em></span></a>
+</div>
+<p class="hint">Между блоками оставь перерывы, вечером нарисуй архитектуру без подсказок и выспись. Если есть только час, открой <a href="#trace">цикл агента</a>, <a href="#mask">маскирование</a>, <a href="#roi">расчет пилота</a> и <a href="#ch13">репетицию</a>.</p>
+<p class="hint">Прогресс сохраняется в этом браузере. Для чтения без сети <a href="index.html" download="EVA.html">сохрани HTML</a>. Чат работает в онлайн-версии при доступном наставнике.</p></div>
+{{body}}
+</main></div>
+<button id="tp-pop" hidden>✦ Спросить Astra</button>
+<dialog id="tp-chat" aria-labelledby="dialogTitle"><div class="chatbox">
+<div class="top"><b id="dialogTitle">✦ Astra 6.3</b><span id="status"></span><button id="close" aria-label="Закрыть">×</button></div>
+<div id="quote"></div><div id="chatlog" aria-live="polite"></div>
+<form><div class="quick"><button type="button">Объясни проще</button><button type="button">Приведи пример</button><button type="button">Задай вопрос как на интервью</button></div>
+<textarea maxlength="650" placeholder="Что именно непонятно?" aria-label="Вопрос"></textarea>
+<div class="actions"><button type="button" id="reset">Новый диалог</button><button id="send">Спросить</button></div>
+<small>При отправке Astra получит фрагмент, вопрос и часть диалога через сервер курса. Не вводи личные данные и ключи. Ответ может содержать ошибки.</small></form>
+</div></dialog>
+<script>{{js}}</script></body></html>

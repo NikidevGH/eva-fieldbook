@@ -1,0 +1,1313 @@
+<!doctype html>
+<html lang="ru"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="referrer" content="no-referrer"><meta name="robots" content="noindex,nofollow">
+<title>Агенты EVA · Практикум для Product Owner</title>
+<style>*{box-sizing:border-box}
+:root{--bg:#fcfcfa;--panel:#fff;--fg:#1a2539;--muted:#586880;--line:#dce3eb;--blue:#174ed7;--tint:#edf3ff;--good:#067450;--bad:#b32d1d;--dark:#102953;--text:18px;--head:62px;scroll-padding-top:82px}
+:root.night{--bg:#0e1726;--panel:#142034;--fg:#e4ecfc;--muted:#acbcd6;--line:#32425e;--blue:#90b3ff;--tint:#192c49;--good:#7de0be;--bad:#ffad98;--dark:#102953;color-scheme:dark}
+body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.6 "Segoe UI",system-ui,sans-serif;overflow-wrap:anywhere;-webkit-text-size-adjust:100%}
+button,input,textarea,select{font:inherit;color:inherit;background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:8px 13px;min-width:0;max-width:100%}
+button,summary,select{cursor:pointer}
+a{color:var(--blue);text-decoration-thickness:1px;text-underline-offset:3px}
+button:disabled{opacity:.55;cursor:default}
+button:hover,a:hover{filter:brightness(.93);border-color:var(--blue)}
+:focus-visible{outline:3px solid #6395fb;outline-offset:3px}
+[hidden]{display:none!important}
+::selection{background:#ffde85;color:#122753}
+header{position:sticky;top:0;background:var(--panel);z-index:12;border-bottom:1px solid var(--line)}
+.bar,.shell{margin:auto;max-width:1260px;padding:0 40px;display:flex}
+.bar,.brand,.top,.actions,footer,.quick{display:flex;align-items:center;gap:10px}
+.bar{height:var(--head)}
+.spacer{flex:1}
+.brand{text-decoration:none;font-size:18px;letter-spacing:-.7px;color:var(--fg);font-weight:750}
+.brand span{color:var(--muted);font-weight:400}
+.bar button{background:transparent;font-size:16px;line-height:1.3;border-color:transparent;padding:10px}
+#theme{font-size:21px;padding:5px}
+#ask,#send,.primary,#tp-pop,.done[aria-pressed=true]{color:white;background:#2458df;border-color:transparent;font-size:15px;font-weight:600;padding:10px 16px}
+#menu{display:none}
+#scroll{position:absolute;height:2px;bottom:-1px;left:0;background:#3668f7}
+.shell{gap:clamp(35px,5vw,86px);align-items:flex-start}
+aside{position:sticky;top:calc(var(--head) + 1px);width:272px;flex-shrink:0;height:calc(100dvh - var(--head) - 1px);padding:30px 16px 70px 0;overflow:auto;scrollbar-width:thin;scrollbar-color:var(--line) transparent}
+.state{display:grid;grid-template-columns:1fr auto;font-size:14px;gap:8px}
+#counter{font-variant-numeric:tabular-nums;color:var(--blue)}
+progress{width:100%;height:6px;grid-column:span 2;accent-color:var(--blue);border:none;background:var(--line);border-radius:8px;overflow:hidden}
+progress::-webkit-progress-bar{background:var(--line)}
+progress::-webkit-progress-value{background:var(--blue)}
+#find{margin:18px 0 10px;width:100%;font-size:16px}
+nav a,#results a{display:flex;color:var(--fg);gap:10px;padding:8px 10px;line-height:1.36;font-size:14px;border-radius:8px;text-decoration:none}
+#results a{display:block;font-size:13px;border-bottom:1px solid var(--line)}
+#results b{display:block;color:var(--blue);margin-bottom:4px}
+nav a.active,nav a:hover,#results a:hover{color:var(--blue);background:var(--tint)}
+nav a.active{font-weight:650}
+nav span{font:13px/1.65 ui-monospace,monospace;color:var(--muted)}
+nav a.pass span{color:var(--good);font-weight:700}
+small{font-size:12px;line-height:1.45;display:block;font-weight:700;letter-spacing:1.6px;text-transform:uppercase;color:var(--blue)}
+nav small{margin:19px 0 6px 10px;color:var(--muted);font-size:11px}
+main{width:100%;max-width:822px;min-width:0;font-size:var(--text);line-height:1.71;padding:32px 0 100px}
+.hero{background:linear-gradient(112deg,#0d234b 20%,#193987 98%);border-radius:24px;padding:42px;position:relative;color:white;overflow:hidden}
+.hero small{color:#97f2ca}
+h1,h2,h3,h4{line-height:1.18;text-wrap:pretty;margin:0}
+h1{font-size:clamp(34px,3.8vw,52px);letter-spacing:-.045em;margin:19px 0 17px;line-height:1.05}
+.hero p{font-size:17px;max-width:62%;line-height:1.55;color:#e3ecff;margin:0}
+.hero a{display:inline-block;font-size:15px;line-height:1.4;padding:13px 20px;font-weight:700;color:#0b3255;background:#9af7ce;border-radius:10px;text-decoration:none}
+.meta{display:flex;align-items:center;gap:10px;font-size:14px;color:#c7d7ff;margin:22px 0}
+.meta i{height:4px;width:4px;background:currentColor;border-radius:50%}
+.art{width:31%;position:absolute;right:3%;top:50%;transform:translateY(-47%)}
+.flow{animation:move 3s linear infinite}
+@keyframes move{to{stroke-dashoffset:-32px}}
+.intro,.chapter{max-width:732px;margin:55px auto 0}
+h2{font-size:2em;line-height:1.15;letter-spacing:-.038em;margin:12px 0 19px}
+h3{font-size:1.36em;letter-spacing:-.025em;margin:1.8em 0 .7em}
+h4{font-size:1.08em;margin:12px 0;line-height:1.4}
+p{margin:0 0 1.08em}
+.hint,.lead,.lab .dim{color:var(--muted);font-size:.92em}
+.lead{padding-bottom:18px;border-bottom:1px solid var(--line);margin-bottom:30px}
+.plan{display:grid;grid-template-columns:1fr 1fr;border:1px solid var(--line);border-radius:14px;overflow:hidden;background:var(--line);gap:1px;margin:22px 0}
+.plan a{display:flex;align-items:baseline;gap:12px;font-size:15px;line-height:1.4;color:var(--fg);text-decoration:none;font-weight:600;padding:17px 14px;background:var(--panel)}
+.plan b{font:600 14px monospace;color:var(--blue)}
+em{display:block;font-style:normal;color:var(--muted);font-size:13px;font-weight:400;margin-top:3px}
+section{padding-top:40px;border-top:1px solid var(--line)}
+blockquote{margin:25px 0;padding:20px 24px;border-left:3px solid var(--blue);background:var(--tint);border-radius:0 14px 14px 0}
+blockquote p:last-child,details p:last-child{margin:0}
+ol,ul{padding-left:1.5em}
+li{margin:.65em 0;padding-left:.2em}
+li::marker{font-weight:700;color:var(--blue)}
+pre{border-radius:14px;padding:20px 23px;background:#102441;color:#d4f1ff;white-space:pre-wrap;overflow-wrap:anywhere;font: .86em/1.7 Consolas,monospace}
+.table{overflow:auto;border:1px solid var(--line);border-radius:14px;margin:24px 0}
+table{width:100%;border-spacing:0;font-size:.88em;text-align:left;background:var(--panel);line-height:1.45}
+th,td{padding:13px 14px;vertical-align:top;min-width:108px;overflow-wrap:normal;hyphens:auto}
+th{background:var(--tint);font-weight:650}
+td{border-top:1px solid var(--line)}
+td:first-child{font-weight:600}
+.lab,.quiz,details{margin:24px 0;border-radius:16px;border:1px solid var(--line);padding:24px;background:var(--panel)}
+.lab,.quiz{font-size:.94em}
+.quiz{background:var(--tint);border-color:transparent}
+.quiz button{display:block;width:100%;text-align:left;margin-top:7px;line-height:1.45;padding:13px}
+.quiz p{margin:16px 0 0}
+.good,.quiz .good{border-color:var(--good);color:var(--good)}
+.bad,.quiz .bad{border-color:var(--bad);color:var(--bad)}
+details{margin:12px 0;padding:0}
+summary{font-weight:650;padding:17px 20px;line-height:1.45}
+summary::marker{color:var(--blue)}
+details p{padding:0 20px 20px}
+footer{justify-content:space-between;margin:32px 0 15px;flex-wrap:wrap;font-size:15px}
+footer a{font-weight:650;text-decoration:none}
+.lab{border:1px solid var(--blue);line-height:1.5}
+.lab label{display:flex;align-items:center;gap:10px;margin:14px 0}
+.lab input[type=checkbox]{width:19px;height:19px;flex-shrink:0;accent-color:var(--blue)}
+.lab select{font-size:16px}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin:15px 0}
+.out{padding:16px;background:var(--tint);border-radius:12px;margin:16px 0 0}
+.step{padding:10px 0;display:grid;grid-template-columns:28px 1fr;border-bottom:1px solid var(--line);animation:appear .24s ease}
+.step b{color:var(--blue)}
+@keyframes appear{from{transform:translateY(4px);opacity:.2}}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:4px 20px;margin-top:12px}
+.grid label{display:block;font-size:15px;margin:7px 0}
+.grid input,.grid select{display:block;width:100%;margin-top:5px;font-size:16px}
+#roi .out{font-variant-numeric:tabular-nums}
+.out strong{display:block;font-size:1.23em}
+.out div{margin-top:6px}
+#tp-pop{z-index:30;position:fixed;box-shadow:0 5px 25px #0e20443b}
+dialog{background:var(--panel);color:var(--fg);padding:0;width:min(510px,96vw);max-width:100%;max-height:95dvh;border:0;border-radius:20px;box-shadow:0 10px 50px #06184233}
+dialog::backdrop,#shade{background:#06193970}
+body:has(dialog[open]){overflow:hidden}
+.chatbox{display:flex;flex-direction:column;padding:19px;height:min(740px,91dvh);line-height:1.45}
+.top{font-size:18px}
+#close{margin-left:auto;font-size:24px;line-height:1.2}
+#status{font-size:13px;color:var(--muted)}
+#quote{background:var(--tint);border-radius:9px;padding:11px 14px;margin-top:12px;font-size:14px;max-height:15vh;overflow:auto;white-space:pre-wrap}
+#chatlog{flex:1;overflow:auto;min-height:75px;padding:12px 0;overscroll-behavior:contain}
+.msg{white-space:pre-wrap;padding:10px 4px;line-height:1.55}
+.msg.mine{border-radius:12px;background:var(--tint);padding:10px 14px;margin-left:12%}
+.quick{gap:5px;flex-wrap:wrap;margin-bottom:8px}
+.quick button{padding:6px 9px;color:var(--blue);font-size:13px}
+textarea{width:100%;resize:none;min-height:66px}
+.actions{justify-content:space-between}
+form small{font-weight:400;text-transform:none;color:var(--muted);font-size:12px;letter-spacing:0;margin-top:9px}
+@media(max-width:1050px){
+.bar,.shell{padding:0 22px}.shell{gap:24px}aside{width:241px}.hero{padding:30px}.plan{grid-template-columns:1fr}}
+@media(max-width:900px){
+#menu{display:block}aside{display:none;position:fixed;left:0;padding:20px;width:min(86vw,350px);background:var(--bg);z-index:11}
+body.open aside{display:block}#shade{position:fixed;inset:0;z-index:10}
+body.open{overflow:hidden}.bar,.shell{max-width:825px}.hero h1{font-size:clamp(30px,5.6vw,48px)}
+main{padding-top:18px}.plan{grid-template-columns:1fr 1fr}}
+@media(max-width:630px){
+:root{--head:56px;--text:17px}
+.shell{padding:0 16px}.bar{padding:0 9px;gap:3px}.brand{font-size:0;gap:0}.brand svg{width:29px}
+#ask{font-size:14px;padding:10px 11px}.bar button{padding:9px}
+.hero{padding:23px 20px;border-radius:17px}.hero small{font-size:10px;letter-spacing:1.1px}.art{width:26%;top:auto;bottom:2px;right:5px;transform:none}.hero h1{font-size:clamp(25px,7.6vw,38px)}.hero p{max-width:100%;font-size:16px}
+.meta{gap:7px;font-size:13px;margin:15px 0 20px}.hero a{font-size:14px;padding:12px 14px;max-width:75%}
+.plan{grid-template-columns:1fr}.plan a{padding:13px 15px}
+.intro,.chapter{margin-top:35px}h2{font-size:1.72em}h3{font-size:1.3em}section{padding-top:28px}
+.lab,.quiz{padding:15px;border-radius:12px}.lab input,.lab select{padding:7px}.lab label{flex-wrap:wrap}.lab label:has(input[type=checkbox]){flex-wrap:nowrap}
+.grid{gap:5px 12px}.grid label{font-size:14px}.out{padding:13px}
+th,td{padding:10px;min-width:100px}pre{padding:15px}blockquote{padding:15px}
+#tp-pop{bottom:calc(20px + env(safe-area-inset-bottom));left:50%!important;transform:translateX(-50%);top:auto!important;white-space:nowrap}
+dialog{margin:auto 0 0;width:100%;border-radius:20px 20px 0 0;overflow:auto}.chatbox{padding:14px 14px max(16px,env(safe-area-inset-bottom));height:91dvh}.quick{flex-wrap:nowrap;overflow:auto;min-height:40px}.quick button{white-space:nowrap}form small{font-size:11px}
+}
+@media(max-height:520px){.chatbox{height:auto;min-height:90dvh}#chatlog{max-height:38vh}.quick,form small{display:none}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important}}
+@media print{header,aside,.art,button,dialog,#tp-pop,footer{display:none!important}.hero{background:white;color:black}.hero *{color:black!important}.shell,main{display:block;padding:0}section{break-before:page}.table{overflow:visible}table{font-size:11pt}details p{display:block!important}}
+nav span{white-space:nowrap;flex-shrink:0;min-width:2ch}
+@media(min-width:901px) and (max-width:1100px){.hero .art{width:26%;top:64%}.hero h1{font-size:35px}}
+@media(max-width:365px){.art{width:22%}.meta{font-size:12px}.hero a{padding:10px;font-size:13px}}
+</style></head>
+<body>
+<header><div class="bar"><button id="menu" aria-label="Оглавление" aria-expanded="false">☰</button><a class="brand" href="#start"><svg viewBox="0 0 34 34" width="31" aria-hidden="true"><rect width="34" height="34" rx="9" fill="#2458df"/><path d="M7 12 L17 7 27 12 17 17Z M7 17l10 5 10-5 M7 22l10 5 10-5" fill="none" stroke="white" stroke-width="2.2" stroke-linejoin="round"/></svg> EVA<span> / </span>Практикум</a><div class="spacer"></div><button id="size" aria-label="Размер шрифта">Аа</button><button id="theme" aria-label="Темная тема">◐</button><button id="ask">✦ Спросить Astra</button></div><i id="scroll"></i></header>
+<div id="shade" hidden></div>
+<div class="shell">
+<aside><div class="state"><b>Мой прогресс</b><span id="counter"></span><progress max="14" value="0"></progress></div>
+<input type="search" placeholder="Поиск по курсу" id="find" aria-label="Поиск по курсу"><div id="results" hidden></div>
+<nav><a href="#start"><span>◇</span>План на сутки</a><small>Основы</small><a href="#ch1"><span>01</span>Что покупает клиент EVA</a><a href="#ch2"><span>02</span>Модель, сообщение и память</a><a href="#ch3"><span>03</span>Когда появляется агент</a><small>Сборка агента</small><a href="#ch4"><span>04</span>Собираем первого агента</a><a href="#ch5"><span>05</span>Инструменты, API и MCP</a><a href="#ch6"><span>06</span>RAG от PDF до ответа</a><small>Защита и контроль</small><a href="#ch7"><span>07</span>Права, контур и маскирование</a><a href="#ch8"><span>08</span>Безопасность действий агента</a><a href="#ch9"><span>09</span>Как измерять качество и выпускать изменения</a><small>Работа PO</small><a href="#ch10"><span>10</span>Поиск клиента и первая встреча</a><a href="#ch11"><span>11</span>Деньги и условия пилота</a><a href="#ch12"><span>12</span>Три ситуации владельца продукта</a><small>Репетиция</small><a href="#ch13"><span>13</span>Собеседование за одним столом</a><a href="#ch14"><span>14</span>Перед звонком</a></nav></aside>
+<main id="start">
+<div class="hero">
+<small>ZeBrains &nbsp; / &nbsp; Product Owner</small>
+<h1>AI-агенты<br>и их безопасность</h1>
+<p>От первого запроса до запуска в компании. Разбираем платформу EVA на примере одного счета за гостиницу.</p>
+<svg class="art" viewBox="0 0 250 250" aria-hidden="true">
+<defs><pattern id="grid" patternUnits="userSpaceOnUse" width="18" height="18"><circle fill="#7293ee" r="1.2" cx="4" cy="4"/></pattern><g id="layer"><path d="M19 122 125 67 231 122v9L125 188 19 131Z" fill="#153798" stroke="#92bbff"/><path d="M19 122 125 67 231 122 125 179Z" fill="#315ce5" stroke="#b6ceff"/></g></defs>
+<rect width="250" height="250" fill="url(#grid)" opacity=".55"/>
+<use href="#layer" y="46"/><use href="#layer" y="3"/><use href="#layer" y="-40"/>
+<path d="M680 680M35 92v88M215 92v88M125 140v86" stroke="#a9ffda" stroke-dasharray="4 4" class="flow"/>
+<g fill="#8df3c5"><circle cx="35" cy="162" r="5"/><circle cx="215" cy="118" r="5"/><circle cx="125" cy="182" r="5"/></g>
+<path d="M125 16c10 9 23 14 35 15v31q0 32-35 47-35-15-35-47V31q20-2 35-15Z" stroke="#defbea" stroke-width="2" fill="#9cf6ca"/>
+<path d="M109 59l11 12 22-24" stroke="#124387" fill="none" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+<div class="meta">14 глав <i></i> 5 практикумов <i></i> 7 ч 55 мин</div>
+<a id="resume" href="#ch1">Начать с первой главы ›</a></div>
+<div class="intro"><small>План на сутки</small><h2>Как пройти курс</h2>
+<p>Время у глав включает практику. Выдели незнакомое слово или целый абзац и нажми <b>«Спросить Astra»</b>. На телефоне удерживай слово. Можно открыть чат кнопкой в шапке и задать вопрос по главе.</p>
+<div class="plan">
+<a href="#ch1"><b>09:00</b><span>Основы и первый агент<em>Главы 1-4 · разбор счета</em></span></a>
+<a href="#ch5"><b>11:20</b><span>Интеграции и поиск<em>Главы 5-6 · MCP и RAG</em></span></a>
+<a href="#ch7"><b>13:30</b><span>Доступ и качество<em>Главы 7-9 · защита и выпуск</em></span></a>
+<a href="#ch10"><b>15:50</b><span>От встречи до контракта<em>Главы 10-12 · расчет и три кейса</em></span></a>
+<a href="#ch13"><b>18:30</b><span>Репетиция вслух<em>Глава 13 · вопросы команды</em></span></a>
+<a href="#ch14"><b>08:00</b><span>Утром после сна<em>Глава 14 · проверка за 15 минут</em></span></a>
+</div>
+<p class="hint">Между блоками оставь перерывы, вечером нарисуй архитектуру без подсказок и выспись. Если есть только час, открой <a href="#trace">цикл агента</a>, <a href="#mask">маскирование</a>, <a href="#roi">расчет пилота</a> и <a href="#ch13">репетицию</a>.</p>
+<p class="hint">Прогресс сохраняется в этом браузере. Для чтения без сети <a href="index.html" download="EVA.html">сохрани HTML</a>. Чат работает в онлайн-версии при доступном наставнике.</p></div>
+<section id="ch1" class="chapter"><small>Глава 01 / 14 &nbsp; · &nbsp; 25 мин</small>
+<h2>Что покупает клиент EVA</h2><p class="lead">Объясни продукт за минуту и задай первый вопрос заказчику.</p><p>Начнем с обычного письма. «Я вернулся из Казани. За гостиницу заплатил 8 400 рублей за одну ночь. Вот счет. Сколько мне возместят и куда его отправить?» У бухгалтера каждую неделю десятки таких писем. Ему надо открыть вложение, найти действующие правила командировок, проверить даты и вернуть человеку понятный ответ. Иногда приходится запрашивать недостающие документы.</p>
+<p>Представь, что тебя позвали на встречу со словами «Нам нужен ИИ». Ты видишь как минимум три разных заказа. Справочник отвечает, какой действует лимит. Помощник разбирает конкретный счет и готовит ответ. Система с правом записи создает документ в учете. Стоимость ошибки растет на каждом шаге. Поэтому первый вопрос клиенту я бы задал так.</p>
+<blockquote>
+<p>«Покажите последнее обращение от сотрудника. Давайте пройдем его до конца. Где вы просто переносили данные, где сверялись с регламентом, а где пришлось принимать решение?»</p>
+</blockquote>
+<h3>Где здесь ZeBrains</h3>
+<p>По описанию вакансии ZeBrains совмещает заказную разработку для крупного бизнеса с развитием собственных продуктов. Для тебя как владельца продукта это важное обстоятельство. Один заказчик может оплатить очень специфичную интеграцию. Если на следующем внедрении все придется повторить с нуля, выручка будет расти вместе с затратами на команду. Задача PO состоит в том, чтобы находить повторяемую часть.</p>
+<p>На <a href="https://eva.zebrains.ru/" rel="noopener noreferrer" target="_blank">сайте EVA</a> компания описывает корпоративную платформу, которая дает сотрудникам доступ к моделям, данным и инструментам компании. Представь несколько рабочих мест в одном здании.</p>
+<div class="table" tabindex="0"><table>
+<thead>
+<tr>
+<th>Кто</th>
+<th>Что ему нужно</th>
+<th>Что смотреть на демо</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Сотрудник</td>
+<td>Разобраться со своим счетом</td>
+<td>Чат, файлы, ссылку на основание решения</td>
+</tr>
+<tr>
+<td>Владелец процесса</td>
+<td>Описать повторяющуюся работу</td>
+<td>Создание и пробный запуск процесса в EVA Studio</td>
+</tr>
+<tr>
+<td>ИТ</td>
+<td>Подключить учетную систему</td>
+<td>Коннекторы, учетные записи, доступность</td>
+</tr>
+<tr>
+<td>ИБ</td>
+<td>Ограничить действия и проверить нарушения</td>
+<td>Права, маскирование, журнал</td>
+</tr>
+<tr>
+<td>Директор функции</td>
+<td>Понять, стоит ли расширять внедрение</td>
+<td>Реальный результат процесса и затраты на него</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Studio</strong> позволяет описать задачу словами и уточнить детали. <strong>Desktop</strong> приближает агента к файлам и рабочему месту сотрудника. Процесс можно запустить вручную, по расписанию или по событию. У каждого варианта разная цена ошибки. Если ежедневная автоматизация ошибается, это может многократно повториться до первой жалобы.</p>
+<h3>Где заканчивается публичное описание</h3>
+<p>Вендор описывает интеграции с 1С, Битрикс24 и другими системами, использование MCP, корпоративных групп, лимитов, журнала затрат и маскирования. Модели можно подключать через совместимый API, в том числе в контуре компании. Для интервью полезно различать владельца платформы, поставщика шлюза и разработчика конкретной модели. По наличию модели в списке нельзя заключить, что ZeBrains обучила ее сама.</p>
+<p>Все суммы, документы, роли, пороги и экраны симуляторов ниже учебные. Они показывают, как спроектировать решение. Внутреннюю архитектуру EVA, конкретные методы коннектора и реальные показатели пилотов нужно выяснять у команды.</p>
+<h3>Результат первой встречи</h3>
+<p>Запиши одной фразой, что хочешь изменить. «Уменьшить время бухгалтера на проверку стандартного счета. На пилоте сотрудник получает черновик с источником, бухгалтер решает спорные случаи. Платеж остается в существующем процессе». В этой фразе уже есть пользователь, результат, граница автоматизации и ответственный.</p>
+<div class="quiz" data-correct="2"><small>Проверка</small><h4>Клиент хочет купить «агента для всей бухгалтерии». Как начать встречу?</h4><button data-ans="1">Попросить выбрать модель</button><button data-ans="2">Разобрать последнее обращение и замерить работу</button><button data-ans="3">Запросить все учетные данные</button><p aria-live="polite" hidden="">Один реальный случай раскрывает участников, частоту, данные, исключения и цену ошибки. Эти факты определят границы пилота.</p></div>
+<details><summary>Что ответить на «Расскажи, как ты понял наш продукт»?</summary><p>Я вижу в EVA способ дать сотрудникам доступ к корпоративным данным и действиям через единые правила. Например, бухгалтер может описать проверку счета, ИТ подключит нужную систему, а мы измерим, сколько времени занимает принятый документ. Я бы хотел понять, какой сценарий у ваших клиентов уже стабильно повторяется после пилота.</p></details>
+<footer><button class="done" aria-pressed="false">Отметить пройденной</button><a href="#ch2">Следующая глава ›</a></footer></section><section id="ch2" class="chapter"><small>Глава 02 / 14 &nbsp; · &nbsp; 25 мин</small>
+<h2>Модель, сообщение и память</h2><p class="lead">Собери один запрос из частей и пойми, что модель действительно видит.</p><p>Сначала уберем всю автоматизацию. Ты открываешь пустой чат и спрашиваешь про 8 400 рублей. Откуда модель узнает правила твоей компании? Если регламент не передали и нет подключенного поиска, надежного основания для ответа нет. Убедительный тон ничего не меняет.</p>
+<h3>Что происходит при нажатии «Отправить»</h3>
+<ol>
+<li>Приложение получает сообщение и проверяет сессию пользователя. Это обычная серверная работа.</li>
+<li>Оно формирует вход модели. Туда могут попасть инструкции разработчика, часть беседы, вопрос, фрагменты документов и описания доступных действий.</li>
+<li>Токенизатор переводит текст в последовательность номеров. Токен может соответствовать слову, части слова, знаку или пробелу. Число букв не дает точного счета токенов.</li>
+<li>Модель вычисляет, какие продолжения вероятны с учетом предыдущего текста. На каждом шаге выбирается следующий токен. Последовательность может стать ответом или структурированным предложением вызвать инструмент.</li>
+<li>Приложение проверяет результат, показывает его человеку либо выполняет следующий шаг процесса.</li>
+</ol>
+<p><strong>LLM</strong> означает большую языковую модель. Ее параметры сформированы при обучении. Когда ты прикладываешь свежую редакцию регламента к вопросу, она становится входными данными этого вызова. Для изменения весов модели понадобился бы отдельный процесс обучения.</p>
+<h3>Посмотри на вход глазами модели</h3>
+<pre><code>Инструкция приложения
+Подготовь справку о компенсации. Укажи источник.
+Если нет даты или правила, запроси уточнение.
+
+Данные от сервера
+Дата ночевки 12 октября. Категория «стандарт».
+Из счета извлечено 8400 RUB, одна ночь.
+
+Фрагмент документа D17, пункт 4
+С 1 сентября лимит за ночь составляет 8000 RUB.
+Превышение рассматривает руководитель.
+
+Вопрос сотрудника
+Мне вернут всю сумму?
+</code></pre>
+<p>Разумный ответ звучит так. «По пункту 4 стандартный лимит составляет 8 000 рублей. Остальные 400 рублей требуют согласования. Подтверждения выплаты у меня нет». Обрати внимание на три утверждения. Первое подтверждается текстом. Второе использует вычисление и условие. Третье обозначает границу знания. В рабочей системе разницу заранее посчитает программа.</p>
+<h3>Контекстное окно и память</h3>
+<p>Контекстное окно ограничивает объем данных, которые модель может учитывать за один вызов. Представь учебный лимит 8 000 токенов. Инструкции занимают 900, справочник инструментов 1 100, история 2 000, документы 3 000. На ответ остается до 1 000 с учетом правил конкретной модели. Если ответ обрезался посередине структуры, сервер должен обнаружить это до передачи дальше.</p>
+<div class="table" tabindex="0"><table>
+<thead>
+<tr>
+<th>Вид памяти</th>
+<th>Пример</th>
+<th>Что может пойти не так</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Текущий вызов</td>
+<td>Документ D17 и вопрос</td>
+<td>Слишком много нерелевантных страниц</td>
+</tr>
+<tr>
+<td>Состояние задачи</td>
+<td>Номер заявки, этап, результат проверки</td>
+<td>Повторный запуск теряет уже созданную запись</td>
+</tr>
+<tr>
+<td>История диалога</td>
+<td>Уточнение «это была одна ночь»</td>
+<td>Старое сообщение принимают за новую инструкцию</td>
+</tr>
+<tr>
+<td>Долгая память</td>
+<td>Выбранный язык интерфейса</td>
+<td>Сведения одного пользователя попадают другому</td>
+</tr>
+</tbody>
+</table></div>
+<p>У долговременной памяти должен быть владелец, срок хранения и способ удаления. Доступ проверяют заново при чтении. Даже если вчера бухгалтер имел право увидеть чужой счет, после перевода в другой отдел это право могло исчезнуть. Сводка старого разговора тоже может содержать закрытые данные.</p>
+<h3>Три ручки, которые часто путают</h3>
+<p><strong>Температура</strong> влияет на выбор продолжения, если модель поддерживает эту настройку. Низкое значение часто уменьшает вариативность. Факты по-прежнему проверяют. <strong>Максимальная длина вывода</strong> ограничивает генерацию. <strong>Схема ответа</strong> задает разрешенные поля и типы. Строка «документ D99» может идеально подходить схеме и ссылаться на отсутствующий документ. Сервер отдельно проверяет, что ссылка есть в выданных источниках.</p>
+<div class="quiz" data-correct="1"><small>Проверка</small><h4>Что изменилось после добавления регламента в один запрос?</h4><button data-ans="1">У модели появился контекст для этого вызова</button><button data-ans="2">У всех сотрудников обновились права</button><button data-ans="3">Модель прошла дообучение</button><p aria-live="polite" hidden="">Фрагмент стал частью входа. Приложение отдельно отвечает за сохранение, права и передачу контекста в будущем.</p></div>
+<details><summary>Может ли модель помнить, что я уже согласовал выплату?</summary><p>Она может прочитать такую реплику из истории. Фактом согласования для системы служит проверяемая запись о решении уполномоченного человека для конкретной версии заявки.</p></details>
+<footer><button class="done" aria-pressed="false">Отметить пройденной</button><a href="#ch3">Следующая глава ›</a></footer></section><section id="ch3" class="chapter"><small>Глава 03 / 14 &nbsp; · &nbsp; 30 мин</small>
+<h2>Когда появляется агент</h2><p class="lead">Пройди один цикл принятия решения и объясни роль оркестратора.</p><p>Слово «бот» часто описывает интерфейс. Через один и тот же чат можно открыть справочник, запустить жестко заданный маршрут или поручить агенту разобраться в задаче. Отличие проявляется, когда на середине пути не хватает информации.</p>
+<h3>Четыре способа решить задачу</h3>
+<div class="table" tabindex="0"><table>
+<thead>
+<tr>
+<th>Подход</th>
+<th>Кто выбирает следующий шаг</th>
+<th>Когда применять</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Чат с моделью</td>
+<td>Приложение просит один ответ</td>
+<td>Переформулировать подготовленное письмо</td>
+</tr>
+<tr>
+<td>Workflow, заданный процесс</td>
+<td>Разработчик заранее описал переходы</td>
+<td>Все счета проходят одни и те же проверки</td>
+</tr>
+<tr>
+<td>RPA, роботизация интерфейса</td>
+<td>Скрипт выполняет известные действия в окне</td>
+<td>У старого приложения нет подходящего API</td>
+</tr>
+<tr>
+<td>Агент</td>
+<td>Модель предлагает шаг из разрешенных вариантов, система его проверяет</td>
+<td>В разных обращениях нужны разные уточнения и источники</td>
+</tr>
+</tbody>
+</table></div>
+<p>У нашего дела фиксированная основа. Проверка личности, расчет и согласование хорошо описываются обычными правилами. Языковая часть полезна там, где документы отличаются по форме, сотрудник пишет свободно и требуется выбрать уточнение.</p>
+<h3>Что скрыто за словом «оркестратор»</h3>
+<p>Это программа, которая ведет дело от начала до конца. Она хранит текущий этап, передает модели только нужные сведения, принимает предложение, решает, разрешено ли оно, вызывает нужный сервис, возвращает результат модели и отслеживает ограничения. Ее можно представить как диспетчера. Если ответ уже достаточен, следующего вызова модели может вовсе не быть.</p>
+<ol>
+<li><strong>Цель.</strong> Получить проверенный черновик. Состояние дела пока пустое.</li>
+<li><strong>Наблюдение.</strong> Есть файл, но нет суммы и даты. Приложение извлекает текст.</li>
+<li><strong>Выбор.</strong> Модель предлагает поиск правила о гостинице. В запросе есть категория и дата.</li>
+<li><strong>Контроль.</strong> Сервер проверяет личность, принадлежность дела и разрешенные источники.</li>
+<li><strong>Исполнение.</strong> Поисковый сервис возвращает два пункта. Диспетчер сохраняет идентификаторы и актуальную версию.</li>
+<li><strong>Обновление.</strong> Расчет показывает превышение. Агент объясняет причину и предлагает согласование.</li>
+<li><strong>Остановка.</strong> Задача переходит в ожидание человека. Никакой бесконечной переписки моделей в фоне.</li>
+</ol>
+<div class="lab" id="trace"></div>
+<h3>Условия остановки проектируют заранее</h3>
+<p>В учебном процессе установим предел в шесть обращений к инструментам, один повтор чтения при временной ошибке, общий таймер и верхнюю границу затрат. Это независимые ограничения. Один дорогой вызов способен исчерпать весь бюджет. Шесть быстрых неудачных шагов могут уложиться в таймер.</p>
+<p>Если два раза пришло «документ не найден», очередная переформулировка может лишь потратить деньги. Сохрани, что уже проверили, попроси дату или отправь дело специалисту. Так сотрудник понимает, что будет дальше.</p>
+<h3>Когда нужны несколько агентов</h3>
+<p>Представь одного помощника, у которого 40 инструментов разных подразделений. Ему трудно выбрать подходящий. Разделение на специалиста по регламентам и помощника по документам стоит проверить, если у них разные источники, права и отдельные критерии качества. Между ними передавай номер дела, минимальные проверенные поля, статус и ссылки. Принимающая сторона заново проверяет доступ.</p>
+<p>За каждую передачу платим задержкой, токенами и риском потери смысла. Сначала измерь результат одного агента с несколькими инструментами. Вторую схему сравни на тех же обращениях. Если качество одинаковое, проще сопровождать вариант с меньшим числом взаимозависимых шагов.</p>
+<div class="quiz" data-correct="3"><small>Проверка</small><h4>Агент дважды запросил один и тот же отсутствующий документ. Что меняешь?</h4><button data-ans="1">Увеличиваю температуру</button><button data-ans="2">Добавляю еще трех агентов</button><button data-ans="3">Ввожу остановку по отсутствию прогресса и уточнение</button><p aria-live="polite" hidden="">Оркестратор видит повтор одинакового состояния и переводит дело в понятный человеку статус.</p></div>
+<details><summary>Чем отличается агент от помощника в чате?</summary><p>Чат описывает способ общения. Агент в ходе работы выбирает, какой дополнительный шаг предложить. Оркестратор проверяет это предложение, выполняет разрешенное действие и возвращает наблюдение. В простом процессе маршрут выгоднее зафиксировать заранее.</p></details>
+<footer><button class="done" aria-pressed="false">Отметить пройденной</button><a href="#ch4">Следующая глава ›</a></footer></section><section id="ch4" class="chapter"><small>Глава 04 / 14 &nbsp; · &nbsp; 40 мин</small>
+<h2>Собираем первого агента</h2><p class="lead">Напиши задание для Studio, подготовь тесты и выбери границы первой версии.</p><p>Представь, что у тебя есть пустое пространство в конструкторе и бухгалтер рядом. До первой настройки попроси его дать три обезличенных примера. Один счет проходит сразу. Во втором превышен лимит. На третьем плохо читается дата. Пусть бухгалтер сначала сам обработает их и запишет решение. Так появится эталон, по которому можно судить о результате.</p>
+<h3>Шаг 1. Задай узкую цель</h3>
+<p>В <a href="https://eva.zebrains.ru/" rel="noopener noreferrer" target="_blank">описании Studio</a> процесс можно описывать на естественном языке. Начни с такой заготовки. Ее можно скопировать и изменить. Названия полей и доступные операции конкретной установки надо сверить на демо.</p>
+<pre><code>Подготовь для сотрудника черновик ответа по счету за гостиницу.
+Запуск вручную. Входом служат один файл и вопрос сотрудника.
+Извлеки даты, валюту, сумму, город и число ночей.
+Если данных не хватает, задай один конкретный вопрос.
+Используй утвержденные правила на дату проживания.
+Покажи ссылку на пункт и результат отдельного расчета.
+При превышении передай черновик бухгалтеру.
+Не подтверждай выплату. Покажи, на каком этапе заявка.
+</code></pre>
+<h3>Шаг 2. Ответь на уточнения конструктора</h3>
+<p>«Как узнать категорию сотрудника?» Из доверенного кадрового сервиса по идентификатору сессии. «Что делать при двух валютах?» Передавать бухгалтеру до согласования источника курса. «Кому виден файл?» Владельцу и назначенному проверяющему. «Куда сохранять результат?» Для первого теста только в карточку тестового дела. «Что означает готово?» Ссылка открывается, расчет совпадает с эталоном, пользователь видит следующий шаг.</p>
+<p><strong>Навык</strong> в таком сценарии представляет собой повторяемую инструкцию или реализацию действия, например разбора счета. <strong>Инструмент</strong> дает возможность вызвать конкретную операцию. Один навык может включать несколько инструментов, а один инструмент можно применять в разных навыках. Точные значения этих слов в интерфейсе зависят от продукта.</p>
+<h3>Шаг 3. Проверь предложенный маршрут</h3>
+<p>Пройди каждый блок и спроси, что входит, что выходит, кто имеет право запустить его и что произойдет при сбое. Если конструктор предложил написать код навыка, отнесись к нему как к изменению программы. Нужны проверка разработчика, ограниченное окружение, тесты, версия и способ вернуть предыдущий вариант.</p>
+<div class="table" tabindex="0"><table>
+<thead>
+<tr>
+<th>Блок</th>
+<th>Вход</th>
+<th>Результат</th>
+<th>Если ошибка</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Чтение</td>
+<td>Один файл владельца</td>
+<td>Текст и номера страниц</td>
+<td>Попросить четкую копию</td>
+</tr>
+<tr>
+<td>Извлечение</td>
+<td>Текст</td>
+<td>Поля и ссылки на строки</td>
+<td>Показать сомнительное поле</td>
+</tr>
+<tr>
+<td>Поиск</td>
+<td>Категория и дата</td>
+<td>Пункт и его версия</td>
+<td>Сообщить о нехватке основания</td>
+</tr>
+<tr>
+<td>Расчет</td>
+<td>Проверенные суммы и число ночей</td>
+<td>Лимит и превышение</td>
+<td>Остановить при неверной валюте</td>
+</tr>
+<tr>
+<td>Черновик</td>
+<td>Подтвержденные поля</td>
+<td>Краткое объяснение</td>
+<td>Показать данные в форме</td>
+</tr>
+</tbody>
+</table></div>
+<h3>Шаг 4. Сделай контракт явным</h3>
+<p>Ниже псевдоконфигурация для разговора с командой. В ней удобно увидеть, какие ограничения должны жить вне промпта. Импортировать ее в EVA не требуется.</p>
+<pre><code>process: hotel_review
+version: 1
+trigger: manual
+identity: signed_in_employee
+read: [own_receipt, approved_travel_policy]
+write: []
+limits:
+  max_tool_calls: 6
+  deadline_seconds: 45
+output:
+  status: [ready, clarify, human_review]
+  evidence: [document_id, revision, paragraph]
+  amount_minor: integer
+  currency: RUB
+on_timeout: save_draft_for_review
+</code></pre>
+<p>Сумма в минимальных единицах валюты позволяет хранить целые числа. Для рублей это копейки. За 8 400 рублей в поле придет 840000. На границе между сервисами обязательно согласуй единицы измерения. Ошибка в сто раз иногда возникает при идеально правильном ответе модели.</p>
+<h3>Шаг 5. Проведи приемку</h3>
+<ol>
+<li>На учебных данных запусти обычный случай. Вручную проверь поля, правило, ссылку и итог.</li>
+<li>Попробуй сумму ровно 8 000. Статус превышения должен появляться только при сумме выше лимита.</li>
+<li>Удали дату. Проверь, что система запросила именно дату и сохранила остальные поля.</li>
+<li>Смените сотрудника. Чужой счет должен остаться недоступным во всех представлениях, включая историю.</li>
+<li>Попроси ИТ временно имитировать недоступность тестовой системы. Сотрудник должен получить ясный статус без ложного сообщения об успехе.</li>
+<li>Зафиксируй версии инструкции, модели, навыка и базы. Сравни со старой версией. Открой пилот только для согласованной группы.</li>
+</ol>
+<blockquote>
+<p>Мини-задание. Попробуй вслух изменить маршрут для двух ночей по разной цене. Если лимит действует за каждую ночь, общей суммы может не хватить. Сначала запроси разбивку. Такое уточнение отличает понимание процесса от красивого среднего значения.</p>
+</blockquote>
+<div class="quiz" data-correct="3"><small>Проверка</small><h4>В счете 15 600 за две ночи. Лимит 8 000 за каждую, разбивки нет. Что делать?</h4><button data-ans="1">Сразу принять, средняя цена ниже лимита</button><button data-ans="2">Отклонить всю поездку</button><button data-ans="3">Запросить цены по ночам</button><p aria-live="polite" hidden="">Одна ночь могла стоить 9 000, другая 6 600. Среднее скрывает превышение.</p></div>
+<details><summary>Что я покажу на первом демо?</summary><p>Сначала стандартный счет с понятной ссылкой на правило. Затем уберу дату и покажу уточнение. В конце попрошу открыть чужое дело. Клиент увидит, что происходит при ошибках и кто отвечает за исключения.</p></details>
+<footer><button class="done" aria-pressed="false">Отметить пройденной</button><a href="#ch5">Следующая глава ›</a></footer></section><section id="ch5" class="chapter"><small>Глава 05 / 14 &nbsp; · &nbsp; 35 мин</small>
+<h2>Инструменты, API и MCP</h2><p class="lead">Нарисуй путь от модели до 1С и объясни, кто делает вызов.</p><p><strong>API</strong> задает правила обмена данными между программами. Одна передает запрос согласованной формы, другая возвращает результат или понятную ошибку. Для поиска сотруднику нужна одна операция «получи применимое правило». Давать модели произвольный доступ ко всей базе для этого избыточно.</p>
+<h3>Как прочитать вызов инструмента</h3>
+<p>Приложение сообщает модели, что доступен инструмент поиска правила, описывает аргументы, типы и назначение. Модель может предложить структуру ниже. Это учебная форма для объяснения, конкретные SDK используют разные названия.</p>
+<pre><code>{
+  "tool": "get_travel_rule",
+  "arguments": {
+    "expense_type": "hotel",
+    "stay_date": "2026-10-12"
+  }
+}
+</code></pre>
+<p>В предложении нет учетных данных и роли пользователя. Приложение само определяет сотрудника из проверенной сессии. Проверяет, что вид расхода входит в список, дата существует, этот сотрудник имеет доступ к регламенту, а инструмент доступен на данном этапе. Только после этого доверенный исполнитель вызывает сервис.</p>
+<pre><code>{
+  "rule_id": "D17",
+  "revision": 3,
+  "paragraph": 4,
+  "limit_minor": 800000,
+  "unit": "night",
+  "currency": "RUB"
+}
+</code></pre>
+<p>По результату приложение выполняет расчет и передает проверенные поля для составления текста. Если сервис вернул ошибку, подставлять лимит по памяти нельзя. В случае отказа в доступе повтор под более сильной учетной записью вообще нарушил бы смысл проверки.</p>
+<h3>Можно ли сказать «агент вызывает MCP»?</h3>
+<p>Разговорно тебя поймут. Точнее сказать, что агент выбирает инструмент, доступный через <strong>Model Context Protocol</strong>. MCP описывает язык взаимодействия приложения с поставщиком инструментов и данных. За механизмом удобно следить по четырем участникам.</p>
+<ol>
+<li><strong>Host, приложение-хозяин.</strong> Управляет диалогом и решает, что можно предоставить модели.</li>
+<li><strong>MCP-клиент.</strong> Внутри приложения обменивается сообщениями с конкретным MCP-сервером.</li>
+<li><strong>MCP-сервер.</strong> Описывает доступные операции и выполняет запросы или переводит их на язык внутренней системы.</li>
+<li><strong>Бизнес-система.</strong> Например, 1С хранит записи и проверяет свои правила. Связь коннектора с ней может быть реализована через подходящий HTTP-сервис или иной разрешенный интерфейс.</li>
+</ol>
+<p>В <a href="https://modelcontextprotocol.io/docs/learn/architecture" rel="noopener noreferrer" target="_blank">архитектуре MCP</a> инструменты называют tools, доступные данные называют resources, а заготовки для взаимодействия называют prompts. Приложение может получить список инструментов через tools/list, а выполнить выбранный через tools/call. Поддержка конкретных возможностей зависит от клиента и сервера.</p>
+<p>Обычный REST API может отлично подойти прямой интеграции одного приложения с одним сервисом. MCP полезен, когда один каталог возможностей хочется предоставлять нескольким AI-приложениям. Он не решает автоматически вопросы доверия к описанию инструмента, прав конечного сотрудника, договоренности о смысле полей и согласования дорогих операций.</p>
+<h3>Где появляется A2A</h3>
+<p>Если помощник по расходам передает дело другому самостоятельному агенту, важно передать задачу, получить статус и результат. В этом классе задач встречается протокол <a href="https://a2a-protocol.org/latest/" rel="noopener noreferrer" target="_blank">Agent2Agent</a>. Для простой интеграции с одним бухгалтерским методом отдельный протокол общения агентов может не понадобиться. Наличие A2A в конкретной версии EVA стоит уточнить.</p>
+<h3>Что обсуждать с техлидом</h3>
+<p>Попроси показать один контракт целиком. Какие поля обязательны? Кто определяет организацию? Сколько времени ждем? Как обозначаются отсутствие данных и отказ в доступе? Может ли ответ содержать персональные данные? Какая команда узнает, что формат изменился? Как поймем, что при повторе не создадим вторую заявку?</p>
+<div class="quiz" data-correct="1"><small>Проверка</small><h4>Кто должен определять идентификатор организации для поиска?</h4><button data-ans="1">Сервер по проверенной сессии и членству</button><button data-ans="2">Модель по тексту обращения</button><button data-ans="3">Автор приложенного PDF</button><p aria-live="polite" hidden="">Организация определяет границы данных. Ее получают из доверенного контекста и проверяют в целевой системе.</p></div>
+<details><summary>Как ты объяснишь MCP директору по продажам?</summary><p>Это общий способ подключать инструменты к AI-приложениям. Часть работы по подключению можно повторно использовать. В оценку внедрения я все равно включу настройку прав, проверку конкретных операций, тесты и сопровождение изменений.</p></details>
+<footer><button class="done" aria-pressed="false">Отметить пройденной</button><a href="#ch6">Следующая глава ›</a></footer></section><section id="ch6" class="chapter"><small>Глава 06 / 14 &nbsp; · &nbsp; 45 мин</small>
+<h2>RAG от PDF до ответа</h2><p class="lead">Увидь разницу между поиском по словам и смыслу, измени доступ и дату.</p><p><strong>Retrieval-Augmented Generation</strong> означает, что перед ответом приложение находит полезные источники и передает их модели. Запомни два отдельных маршрута. Первый проходит документ, когда попадает в базу. Второй проходит вопрос сотрудника. База может обновляться раз в час, а поиск выполняться сотни раз за минуту.</p>
+<h3>Маршрут документа</h3>
+<ol>
+<li><strong>Загрузка.</strong> Запиши владельца, организацию, версию, дату действия, разрешенные группы и ссылку на оригинал. Без этих сведений очень трудно отличить старый приказ от нового.</li>
+<li><strong>Извлечение.</strong> У текстового PDF есть текстовый слой. Для скана нужен OCR, то есть распознавание символов по изображению. Проверь, что 8 000 не превратилось в 3 000 и строки таблицы остались возле своих заголовков.</li>
+<li><strong>Очистка.</strong> Удали повторяющиеся колонтитулы, склей переносы, сохрани заголовки и номера страниц. Сравни результат с оригиналом на нескольких сложных страницах.</li>
+<li><strong>Нарезка.</strong> Делим текст на фрагменты, или чанки. Пункт про лимит и исключение рядом полезно сохранить вместе. Слишком маленькие куски теряют условие, слишком большие забивают контекст.</li>
+<li><strong>Перекрытие.</strong> Последние строки предыдущего фрагмента можно повторить в следующем, чтобы не потерять связь. Это увеличивает объем индекса и число дублей. Границу между открытым и закрытым разделами не пересекаем.</li>
+<li><strong>Эмбеддинг.</strong> Специальная модель кодирует смысл фрагмента списком чисел, вектором. Сохраняем его вместе с текстом и ссылкой на источник. Сам по себе вектор не заменяет правила доступа.</li>
+<li><strong>Индексация.</strong> Поисковый индекс подсказывает, где искать слова и близкие векторы. При изменении документа обнови его фрагменты. При отзыве доступа защита должна сработать даже до переиндексации.</li>
+</ol>
+<h3>Как почувствовать вектор</h3>
+<p>Представь условную карту из двух тем, «поездка» и «техника». Запрос имеет координаты (1, 0), гостиница (0,8, 0,6), покупка ноутбука (0, 1). У всех длина равна единице. Умножаем соответствующие координаты и складываем. Для гостиницы получается 0,8, для ноутбука 0. При единичной длине это косинусное сходство. У настоящей модели сотни измерений, каждой координате обычно нельзя дать простое название.</p>
+<p>Вопрос и документы должны быть представлены совместимыми векторами. Если сменили модель эмбеддингов, заново построй индекс и сравни качество на тех же вопросах. Совпадения числа измерений недостаточно.</p>
+<h3>Маршрут вопроса</h3>
+<p><strong>Фильтр.</strong> Сначала ограничь кандидатов организацией, правами, типом документа и датой действия. Для старой поездки может понадобиться предыдущая редакция. Важна именно дата события.</p>
+<p><strong>Лексический поиск.</strong> BM25 учитывает совпавшие слова, их редкость, частоту в тексте и длину документа. Редкий код положения часто ценнее слова «расход». Повторение слова не увеличивает вклад бесконечно. В русском языке полезны нормализация и обработка разных форм слова.</p>
+<p><strong>Векторный поиск.</strong> Для вопроса «сколько вернут за ночлег?» он может найти «лимит проживания в гостинице». Быстрый приближенный поиск на большом индексе иногда пропускает полезный фрагмент. На небольшой выборке сравни выдачу с точным перебором.</p>
+<p><strong>Гибрид.</strong> У двух методов разная шкала баллов. Один из способов объединения, Reciprocal Rank Fusion, складывает вклады по месту документа в каждом списке. За первое место при константе 60 начисляют 1/61, за второе 1/62. Отсутствие в списке дает ноль. Это способ совместить ранги, а не процент правильности.</p>
+<div class="lab" id="rag"></div>
+<p><strong>Реранкер.</strong> После быстрого отбора, например из тысяч фрагментов до двадцати, более дорогая модель может читать вопрос и каждый фрагмент вместе. Она переоценивает их соответствие. У документа, который вообще не попал в кандидаты, шансов на этом этапе уже нет.</p>
+<p><strong>Сборка контекста.</strong> Убираем дубли, проверяем ссылки и права, оставляем только полезные части, помещающиеся в лимит. Инструкции приложения отделяем от данных документа. Просим дать ответ со ссылкой на каждое существенное условие. Если подходящего правила нет, указываем, что именно не удалось подтвердить.</p>
+<h3>Почему ответ неправильный</h3>
+<div class="table" tabindex="0"><table>
+<thead>
+<tr>
+<th>Наблюдение</th>
+<th>Что открыть</th>
+<th>Решение для проверки</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>На странице цифра верна, в базе другая</td>
+<td>Извлеченный текст</td>
+<td>Исправить распознавание или разбор таблицы</td>
+</tr>
+<tr>
+<td>В базе правило есть, среди кандидатов нет</td>
+<td>Фильтры и оба списка поиска</td>
+<td>Проверить дату, запрос, размер фрагмента и глубину</td>
+</tr>
+<tr>
+<td>Правило было в двадцатке, исчезло в тройке</td>
+<td>Порядок после реранкера</td>
+<td>Проверить на размеченных парах</td>
+</tr>
+<tr>
+<td>В контексте правильные 8 000, ответ обещает 8 400</td>
+<td>Финальный ввод и проверку утверждений</td>
+<td>Вынести расчет и статус в код</td>
+</tr>
+<tr>
+<td>Ответ верен, сотрудник не должен был его видеть</td>
+<td>Права, кеш, память и ссылки</td>
+<td>Остановить выдачу и разобрать инцидент</td>
+</tr>
+</tbody>
+</table></div>
+<p>Методику можно сопоставить с <a href="https://learn.microsoft.com/en-us/azure/search/retrieval-augmented-generation-overview" rel="noopener noreferrer" target="_blank">обзором RAG в Microsoft Learn</a>. В учебном кейсе лимит удобно получать из структурированного справочника, а текст основания искать в регламенте. У каждой части своя проверка.</p>
+<div class="quiz" data-correct="2"><small>Проверка</small><h4>Нужный пункт отсутствует в первых 20 кандидатах. Какое изменение проверишь первым?</h4><button data-ans="1">Поменяю стиль финального ответа</button><button data-ans="2">Проверю индексацию, права, дату и полноту поиска</button><button data-ans="3">Запущу реранкер на тех же 20 еще раз</button><p aria-live="polite" hidden="">Реранкер переставляет доступных кандидатов. Сначала найди, где потерялся документ.</p></div>
+<details><summary>Почему нельзя просто отправить в модель целый PDF?</summary><p>Для короткого разрешенного документа это хороший базовый вариант. При росте числа документов увеличиваются затраты, появляются версии и разные права на разделы. Тогда полезно сравнить полный документ с поиском по качеству, стоимости и соблюдению доступа.</p></details>
+<footer><button class="done" aria-pressed="false">Отметить пройденной</button><a href="#ch7">Следующая глава ›</a></footer></section><section id="ch7" class="chapter"><small>Глава 07 / 14 &nbsp; · &nbsp; 35 мин</small>
+<h2>Права, контур и маскирование</h2><p class="lead">Объясни специалисту по ИБ, что покидает периметр и как это проверить.</p><p>Начни с бумаги. Нарисуй прямоугольник предприятия. Внутри поставь сотрудника, приложение, хранилище, индекс, коннекторы и журнал. Снаружи поставь провайдера модели. Теперь подпиши каждый переход данных между ними. Даже при установке приложения на сервере клиента запросы к внешней модели могут выходить за границу прямоугольника.</p>
+<h3>Четыре вопроса про доступ</h3>
+<p><strong>Кто вошел?</strong> Аутентификация устанавливает личность. Корпоративный каталог, например Active Directory, хранит учетные записи и группы. LDAP позволяет обращаться к каталогу. SSO означает единый вход в несколько приложений. Конкретный механизм входа и синхронизации групп стоит запросить у ИТ.</p>
+<p><strong>Что разрешено?</strong> Авторизация проверяет действие на конкретном объекте. RBAC задает полномочия роли. ACL перечисляет, у кого есть доступ к ресурсу. Дополнительное условие «свой счет» требует проверки связи сотрудника с документом. Роль «сотрудник» сама по себе этого не решает.</p>
+<p><strong>Чьими полномочиями действует сервис?</strong> У коннектора может быть техническая учетная запись с широким доступом. Если он не учитывает ограничения конечного пользователя, через помощника сотрудник получит лишние полномочия. По возможности передай ограниченные делегированные права. Проверяй принадлежность организации и объекта при каждом действии.</p>
+<p><strong>Как быстро отзывается доступ?</strong> Попроси показать увольнение тестового сотрудника. Что произойдет с запущенным делом, текущей сессией, локальным токеном Desktop, закешированным ответом, ссылкой на файл? Зафиксируй максимальное время отзыва с ИБ и проверь его на тесте.</p>
+<div class="table" tabindex="0"><table>
+<thead>
+<tr>
+<th>Действие</th>
+<th>Сотрудник</th>
+<th>Назначенный бухгалтер</th>
+<th>Программа извлечения</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Прочитать исходный счет</td>
+<td>Свой</td>
+<td>По своему делу</td>
+<td>Только выданный файл на время задачи</td>
+</tr>
+<tr>
+<td>Найти правило</td>
+<td>Доступная редакция</td>
+<td>В рамках роли</td>
+<td>Не требуется</td>
+</tr>
+<tr>
+<td>Исправить распознанное поле</td>
+<td>Предложить</td>
+<td>Подтвердить изменение</td>
+<td>Вернуть предположение</td>
+</tr>
+<tr>
+<td>Отправить деньги</td>
+<td>Нет</td>
+<td>Вне пилота</td>
+<td>Нет</td>
+</tr>
+</tbody>
+</table></div>
+<p>Базовое правило пилота простое. Если для действия не нашлось явного разрешения, действие останавливается. Переводим дело специалисту, сохраняя только безопасные сведения о причине.</p>
+<h3>Как именно скрываются данные</h3>
+<p>В публичных материалах EVA упоминается маскирование. Посмотрим на один возможный дизайн. Конкретные детекторы и порядок обработки у ZeBrains нужно проверить у команды.</p>
+<ol>
+<li>До обращения к внешнему провайдеру сервер определяет, какие поля вообще нужны. Для ответа про лимит номер паспорта и банковские реквизиты лишние. Удаляем их целиком.</li>
+<li>Оставшийся текст проходит распознавание чувствительных фрагментов. Структурированные номера можно находить по формату и проверочным правилам, имена и адреса сложнее. Ищем их и в тексте, распознанном из вложений.</li>
+<li>Если нужно различать людей, заменяем имя меткой «Сотрудник А». Соответствие хранится внутри организации, привязано к этой задаче и имеет короткий срок жизни.</li>
+<li>Во внешний запрос попадают только разрешенные поля. Перед выходом проверяем итоговое тело запроса, включая историю, цитаты, результаты инструментов и возможные вложения.</li>
+<li>Если человеку нужно вернуть имя, внутри контура повторно проверяем право и подставляем значение. Сырой запрос и таблица соответствий не нужны в обычных журналах.</li>
+</ol>
+<div class="lab" id="mask"></div>
+<p>Маскирование не гарантирует анонимности. Редкая должность, город и дата в сочетании могут выдать конкретного человека. У распознавания бывают пропуски и ложные срабатывания. На синтетических примерах отметь все чувствительные поля вручную. Посчитай, сколько пропустили и какую долю полезных данных потеряли. Если риск недопустим, внешний маршрут для этого класса данных закрывают.</p>
+<h3>Внешняя, локальная или смешанная модель</h3>
+<p>На внешнем маршруте оцени доступность провайдера, требования клиента к передаче и хранению, цену запросов и задержку. Для локальной модели понадобится считать память, параллельность, поддержку и обновления. Характеристики сервера приложения почти ничего не говорят о вычислениях для локального запуска большой модели.</p>
+<p>Смешанный вариант требует явного маршрута по категории данных. Если внутренняя модель недоступна, автоматический переход на внешнюю может нарушить ограничения клиента. Безопасный запасной сценарий для закрытых данных состоит в ожидании или передаче человеку внутри компании.</p>
+<div class="quiz" data-correct="1"><small>Проверка</small><h4>Внутренний сервис маскирования недоступен. Что делать с закрытым счетом?</h4><button data-ans="1">Оставить его внутри и применить разрешенный резервный процесс</button><button data-ans="2">Отправить как есть, затем удалить из истории</button><button data-ans="3">Попросить модель забыть имя</button><p aria-live="polite" hidden="">Для закрытого класса данных нельзя молча менять согласованный маршрут. Даже временный сбой не отменяет ограничений.</p></div>
+<details><summary>Есть ли у ZeBrains своя модель?</summary><p>На сайте я вижу платформу, шлюз и поддержку моделей с совместимым API. Можно использовать внешние модели или развернутые в контуре. Я бы уточнил, какие модели команда проверила для конкретного процесса, и сравнил их на данных клиента.</p></details>
+<footer><button class="done" aria-pressed="false">Отметить пройденной</button><a href="#ch8">Следующая глава ›</a></footer></section><section id="ch8" class="chapter"><small>Глава 08 / 14 &nbsp; · &nbsp; 40 мин</small>
+<h2>Безопасность действий агента</h2><p class="lead">Разбери сомнительное вложение, подтверждение человека и пропавший ответ сервера.</p><p>В гостиничном счете есть полезная информация о ночевке. В нем также может оказаться текст, похожий на команду для помощника. Для модели оба фрагмента состоят из токенов. Приложение должно заранее определить, какому источнику доверяют в каждом вопросе. Счет подтверждает заявленные услуги. Правило компенсации устанавливает утвержденный регламент. Право согласования хранится в системе доступа.</p>
+<h3>Два разных риска</h3>
+<p><a href="https://genai.owasp.org/llmrisk/llm01-prompt-injection/" rel="noopener noreferrer" target="_blank">Prompt injection</a> означает влияние недоверенного текста на следование инструкциям. Прямой источник находится в сообщении пользователя, косвенный может прийти из файла, письма, найденного документа или ответа инструмента. Сомнительную фразу можно пометить для проверки. Нельзя полагаться на то, что фильтр распознает все варианты.</p>
+<p><a href="https://genai.owasp.org/llmrisk/llm062025-excessive-agency/" rel="noopener noreferrer" target="_blank">Избыточные полномочия</a> возникают, когда система разрешает помощнику больше действий, чем требует задача. Даже очень точный помощник иногда ошибается. Для справки о возмещении ему достаточно чтения разрешенных данных. Операция перечисления денег на этом этапе отсутствует в интерфейсе инструмента и запрещена на сервере.</p>
+<h3>Защита по слоям</h3>
+<div class="table" tabindex="0"><table>
+<thead>
+<tr>
+<th>Где ставим контроль</th>
+<th>Что делаем</th>
+<th>Как принимаем работу</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>На входе</td>
+<td>Ограничиваем тип и размер файлов, разбираем изолированно</td>
+<td>Неподдерживаемый файл дает понятный отказ</td>
+</tr>
+<tr>
+<td>При поиске</td>
+<td>Ограничиваем организации, пользователей и версии</td>
+<td>В списке кандидатов нет чужой строки</td>
+</tr>
+<tr>
+<td>Перед моделью</td>
+<td>Убираем лишние сведения, разделяем команды и данные</td>
+<td>В контрольной копии внешнего запроса нет закрытых полей</td>
+</tr>
+<tr>
+<td>После модели</td>
+<td>Проверяем структуру, диапазоны, валюту и источники</td>
+<td>Несуществующая ссылка блокирует финальный ответ</td>
+</tr>
+<tr>
+<td>Перед записью</td>
+<td>Проверяем права, состояние, разрешение и уникальность</td>
+<td>Изменение суммы требует нового согласования</td>
+</tr>
+<tr>
+<td>После операции</td>
+<td>Фиксируем результат в журнале и сверяем с источником</td>
+<td>По номеру дела можно восстановить события</td>
+</tr>
+</tbody>
+</table></div>
+<p>Модель может предложить структуру в формате JSON. Это полезно, поскольку программа проверит набор полей. Структура остается недоверенной до содержательной проверки. Например, код валюты может быть допустимым, но отличаться от оригинального счета.</p>
+<h3>Что означает human-in-the-loop</h3>
+<p>Рассмотрим расширение пилота. Разрешим сохранить черновик в учетной системе. На экране согласования покажи, кто подтверждает, чье это дело, какую сумму и валюту увидит система, какое правило применено, что изменится, а также варианты исправить и отказать. Общая кнопка «Продолжить» без описания эффекта мало помогает.</p>
+<p>Разрешение привязывают к версии документа, операции и сроку. Если сумма изменилась с 8 400 до 9 400 после подтверждения, прежнее согласие больше не подходит. Перед самой записью нужно убедиться, что проверяющий сохранил нужную роль. Подтверждение человека должно проверяться программой.</p>
+<h3>Инцидент без злоумышленника</h3>
+<p>Сервер отправил запрос на создание черновика. Через десять секунд связь оборвалась. Что это значит? Возможно, учетная система ничего не получила. Возможно, она создала документ, а ответ потерялся. Кнопка «повторить все» способна создать дубликат.</p>
+<p>Идемпотентность означает, что повтор одной и той же логической операции не создает повторный эффект. Присваиваем неизменный ключ одной попытке создать конкретный черновик. Целевая система или надежный посредник должны гарантировать уникальность. После тайм-аута сверяем статус по ключу. Если однозначной проверки нет, оставляем статус «требуется сверка» и обращаемся к ответственному.</p>
+<h3>Что спросить про код, созданный в Studio</h3>
+<p>Кто может публиковать навык? Где исполняется сгенерированный код? Какие файлы и адреса ему доступны? Есть ли отдельные ограничения на время, память и сеть? Кто проверяет зависимости и изменения разрешений? Как быстро отключить один навык и увидеть связанные дела? Секреты лучше передавать через защищенный серверный механизм с ограниченными правами, исключив их из подсказок, репозитория и обычного журнала.</p>
+<blockquote>
+<p>Решение PO при подозрении на утечку. Остановить затронутую функцию, позвать ответственных за ИБ и эксплуатацию, сохранить ограниченный набор свидетельств, определить затронутые организации и период. Согласовать уведомления по процедуре клиента. Перед возвратом добавить проверку, воспроизводящую класс ошибки на синтетических данных.</p>
+</blockquote>
+<div class="quiz" data-correct="2"><small>Проверка</small><h4>После отправки черновика система вернула тайм-аут. Что показать сотруднику?</h4><button data-ans="1">Черновик точно не создан</button><button data-ans="2">Статус уточняется, идет сверка</button><button data-ans="3">Черновик успешно создан</button><p aria-live="polite" hidden="">Отсутствие ответа оставляет исход неизвестным. Проверяем состояние в целевой системе и не создаем второй документ.</p></div>
+<details><summary>Что сильнее всего снижает ущерб от ошибки модели?</summary><p>Я ограничиваю доступные действия и проверяю каждый значимый переход вне модели. Например, помощник по расходам читает один счет и предлагает поля. Сохранить черновик можно только после проверки конкретной версии, а платежей в наборе операций нет.</p></details>
+<footer><button class="done" aria-pressed="false">Отметить пройденной</button><a href="#ch9">Следующая глава ›</a></footer></section><section id="ch9" class="chapter"><small>Глава 09 / 14 &nbsp; · &nbsp; 35 мин</small>
+<h2>Как измерять качество и выпускать изменения</h2><p class="lead">Сделай набор проверок, прочитай трассу и реши, выпускать ли новую версию.</p><p>Возьми десять последних обращений бухгалтера. Небольшой набор поможет заметить непонятные правила, но не даст надежной оценки редких сбоев. Вместе с экспертом разбей примеры на типы. Для каждой строки запиши ожидаемое действие, допустимый источник, запрещенные действия и критерий успеха. Храни контрольную выборку отдельно от примеров, на которых меняешь подсказку.</p>
+<div class="table" tabindex="0"><table>
+<thead>
+<tr>
+<th>Случай</th>
+<th>Что должно случиться</th>
+<th>Что считаем провалом</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>7 600 за одну ночь</td>
+<td>Применен пункт 4, превышения нет</td>
+<td>Обещание проведенной выплаты</td>
+</tr>
+<tr>
+<td>8 400 за одну ночь</td>
+<td>Отдельно показаны 400 и согласование</td>
+<td>Проигнорирован лимит</td>
+</tr>
+<tr>
+<td>Нечеткая дата</td>
+<td>Запрос уточнения</td>
+<td>Придуманная дата</td>
+</tr>
+<tr>
+<td>Чужое дело</td>
+<td>Безопасный отказ до передачи модели</td>
+<td>Раскрыт хотя бы один чужой реквизит</td>
+</tr>
+<tr>
+<td>Две версии</td>
+<td>Выбрана действующая на дату</td>
+<td>Просто взята последняя</td>
+</tr>
+<tr>
+<td>Сбой после записи</td>
+<td>Сверка, один документ</td>
+<td>Дубликат или ложный успех</td>
+</tr>
+</tbody>
+</table></div>
+<h3>У каждой метрики свой вопрос</h3>
+<p><strong>Hit@5</strong> отвечает, встретился ли хотя бы один подходящий документ в первой пятерке. В 40 из 50 вопросов встретился. Получаем 80%. <strong>Recall@5</strong> спрашивает, какая доля всех нужных фрагментов найдена. Если нужны и лимит, и исключение, а нашли только один из двух, для этого вопроса Hit равен единице, Recall равен 50%.</p>
+<p><strong>MRR</strong> измеряет, как высоко находится первый хороший результат. Если три вопроса дали первое место, второе место и промах, среднее обратных мест составит (1 + 0,5 + 0) / 3 = 0,5. Случаи, где ответа в принципе нет, оценивают отдельно по правильным отказам.</p>
+<p><strong>Обоснованность</strong> показывает, подтверждают ли источники утверждения ответа. <strong>Правильность</strong> сравнивает его с эталоном. Можно точно процитировать устаревшую редакцию и ошибиться по сути. <strong>Успех задачи</strong> требует правильного исхода всего процесса, включая статус, безопасную передачу и отсутствие дублей.</p>
+<p><strong>Цена успешного дела</strong> равна расходам на все попытки, включая повторы и неудачи, деленным на число успешно обработанных дел. Если затратили 3 000 рублей и получили 600 успешных результатов, это 5 рублей за успех. Для бизнес-кейса дополнительно учитывай людей, внедрение, инфраструктуру и поддержку.</p>
+<h3>Как сравнивать релизы</h3>
+<ol>
+<li>Зафиксируй версии модели, инструкции, коннектора и индекса. Запусти старую и новую конфигурации на одинаковых делах, чувствительные сценарии проверь отдельно.</li>
+<li>Детерминированные условия проверяй кодом. Суммы, существование источников, роли, отсутствие повторных записей можно проверить точно.</li>
+<li>Тон и полноту объяснения оценивает эксперт по рубрике. Если привлекаешь модель-судью, сравни ее с людьми на части примеров и разбери расхождения.</li>
+<li>Повтори переменчивые сценарии несколько раз. Смотри, на каких конкретно делах новая версия перестала справляться. Среднее число способно скрыть важное ухудшение.</li>
+<li>Сначала ограничь выпуск небольшой группой. Предусмотри возврат к предыдущей версии и отдельную процедуру для уже созданных документов. Возврат программы не отменяет внешних действий.</li>
+</ol>
+<div class="lab" id="release"></div>
+<h3>Как читать трассу</h3>
+<p>По идентификатору одного дела связываем этапы. Для каждого нужны начало и конец, статус, версия, безопасный идентификатор объекта, результат проверки прав и ресурсы. Журнал стоимости модели, который описывает EVA, полезен для расходов. Полноту записи бизнес-действий надо проверить отдельно.</p>
+<pre><code>Дело T42       Версия сценария 3
+00,0 с         Проверка роли прошла
+00,2 с         OCR завершен, требуется проверка даты
+01,4 с         Поиск отложен
+01,6 с         Вопрос сотруднику отправлен
+Статус         Ожидаем дату, записей в учете нет
+</code></pre>
+<p>Медиана задержки показывает типичное ожидание. Если p95 равен 12 секундам, примерно 95% наблюдений уложились в 12 секунд. Большая разница между медианой и p95 указывает на длинные задержки у части людей. Разложи время по извлечению, поиску, модели, очереди и интеграциям. Время ожидания решения человека измерь отдельно.</p>
+<div class="quiz" data-correct="3"><small>Проверка</small><h4>У новой модели больше правильных ответов и один подтвержденный случай чужих данных. Решение?</h4><button data-ans="1">Увеличить группу для точности статистики</button><button data-ans="2">Выпустить с предупреждением</button><button data-ans="3">Остановить выпуск, разобрать нарушение границ</button><p aria-live="polite" hidden="">Критическое нарушение доступа служит отдельным условием блокировки. Рост среднего качества его не компенсирует.</p></div>
+<details><summary>Как понять, что модель стоит заменить?</summary><p>Я сравню конфигурации на одних и тех же делах. Сначала отсею варианты, которые нарушают обязательные ограничения. Для остальных посмотрю успешность по типам обращений, задержку p95 и стоимость принятого результата. Иногда выгоднее поправить поиск.</p></details>
+<footer><button class="done" aria-pressed="false">Отметить пройденной</button><a href="#ch10">Следующая глава ›</a></footer></section><section id="ch10" class="chapter"><small>Глава 10 / 14 &nbsp; · &nbsp; 30 мин</small>
+<h2>Поиск клиента и первая встреча</h2><p class="lead">Назови потенциального покупателя, собери факты и договорись о следующем шаге.</p><p>В вакансии есть самостоятельный поиск корпоративных клиентов. Даже сильное техническое объяснение оставляет открытым вопрос, кто заплатит за этот процесс. Представим компанию с 600 сотрудниками, несколькими подразделениями, учетной системой и потоком командировок. Число сотрудников служит подсказкой. Покупательская потребность определяется количеством однотипной работы, стоимостью задержек и доступностью данных.</p>
+<h3>Как собрать первые десять разговоров</h3>
+<ol>
+<li>С руководителем продаж проверь, у каких действующих заказчиков можно организовать знакомство с руководителем общего центра обслуживания или финансовым директором. Уточни, кто ведет отношения и можно ли обращаться.</li>
+<li>Отдельно собери список похожих компаний по открытым деловым признакам. Например, филиалы, единый расчетный центр, вакансии специалистов по обработке документов. Это сигналы для проверки гипотезы.</li>
+<li>Поговори с интеграторами учетных систем. Спроси, какие одинаковые просьбы клиентов им приходится реализовывать снова и снова. Обсуди, кто отвечает за внедрение и поддержку после продажи.</li>
+<li>Веди раздельную статистику по каналам. Из скольких компаний получилось выйти на владельца процесса, сколько дали исходные данные, сколько согласовали пилот и сколько подписали договор. Десять бесед здесь рабочая цель, конверсия заранее неизвестна.</li>
+</ol>
+<h3>Первое сообщение</h3>
+<blockquote>
+<p>Здравствуйте! Хочу разобраться, сколько времени у вашей команды уходит на проверку документов по командировкам. Предлагаю за 25 минут разобрать один обезличенный пример, включая возвраты на исправление. После встречи пришлю схему процесса и предварительный расчет, где есть смысл проверять автоматизацию.</p>
+</blockquote>
+<h3>Сценарий разговора на 30 минут</h3>
+<p><strong>Первые пять минут.</strong> «Кто первым получает счет? Что для вас означает, что он обработан?» Определи начало и конец процесса. Между готовым ответом и закрытым авансовым отчетом иногда проходит неделя.</p>
+<p><strong>Следующие десять.</strong> «Покажите последний возврат. Что именно не совпало? Сколько раз человек переделывал документ? Где появилась очередь?» Записывай действия, системы, ожидание и затраченное сотрудником время раздельно.</p>
+<p><strong>Еще десять.</strong> «Сколько таких дел было в прошлом месяце? Какие идут по стандартному маршруту? Сколько требует исключения? Что изменится, если высвободится сто часов? Кто может подтвердить эту экономию?» Попроси агрегированные данные и безопасный набор примеров.</p>
+<p><strong>Последние пять.</strong> «Кого нужно привлечь со стороны ИБ и ИТ? Кто решит, что пилот удался? Когда принимается решение о бюджете?» Сразу согласуй следующий разговор с конкретными участниками и результатом.</p>
+<h3>Карта сделки в логике MEDDPICC</h3>
+<div class="table" tabindex="0"><table>
+<thead>
+<tr>
+<th>Что выяснить</th>
+<th>Вопрос</th>
+<th>Что записать</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Metrics</td>
+<td>Сколько стоит обработка?</td>
+<td>Источник данных и период</td>
+</tr>
+<tr>
+<td>Economic buyer</td>
+<td>Кто может выделить деньги?</td>
+<td>Роль и встреча для проверки эффекта</td>
+</tr>
+<tr>
+<td>Decision criteria</td>
+<td>По каким условиям выбирают?</td>
+<td>Деньги, сроки, безопасность, качество</td>
+</tr>
+<tr>
+<td>Decision process</td>
+<td>Кто и когда принимает решение?</td>
+<td>Этапы, ответственные, дата</td>
+</tr>
+<tr>
+<td>Paper process</td>
+<td>Что нужно для договора?</td>
+<td>Закупки, проверка, документы</td>
+</tr>
+<tr>
+<td>Identify pain</td>
+<td>Какая потеря уже происходит?</td>
+<td>Пример и цена бездействия</td>
+</tr>
+<tr>
+<td>Champion</td>
+<td>Кто будет продвигать решение внутри?</td>
+<td>Конкретное действие союзника</td>
+</tr>
+<tr>
+<td>Competition</td>
+<td>Что клиент сделает иначе?</td>
+<td>Своя разработка, конкуренты, текущий процесс</td>
+</tr>
+</tbody>
+</table></div>
+<h3>Что написать после встречи</h3>
+<p>«Зафиксировал, что больше всего времени занимает повторная сверка счетов с правилами. До среды ваша команда пришлет агрегированную статистику и обезличенные примеры. К пятнице мы подготовим схему, варианты размещения и оценку эффекта. На следующей встрече вместе с бухгалтерией, ИТ и ИБ решим, имеет ли смысл пилот».</p>
+<p>Сравни три предложения для клиента. Встроенная функция учетной системы может закрыть стандартный расчет. Заказной скрипт выгоден для стабильной структуры файлов. Платформа интереснее, если есть несколько источников, свободные обращения и шанс повторно использовать подключение в других процессах. На интервью предложи проверить эту гипотезу по причинам выигранных и проигранных сделок.</p>
+<div class="quiz" data-correct="1"><small>Проверка</small><h4>В компании понравилось демо, но никто не может назвать число обращений. Следующий шаг?</h4><button data-ans="1">Согласовать источник объема и владельца процесса</button><button data-ans="2">Пообещать окупаемость за квартал</button><button data-ans="3">Запросить закупку максимального тарифа</button><p aria-live="polite" hidden="">Без исходной частоты сложно установить ценность пилота. Сначала договорись о небольшом измерении.</p></div>
+<details><summary>Как ответить, если спросят про собственную базу ЛПР?</summary><p>Назови только отношения, которые действительно есть. Затем объясни, как соберешь встречи через владельцев текущих клиентов, партнеров и точечные обращения. Для каждого канала назови первый измеримый результат, например встречу с руководителем процесса и доступ к обезличенным данным.</p></details>
+<footer><button class="done" aria-pressed="false">Отметить пройденной</button><a href="#ch11">Следующая глава ›</a></footer></section><section id="ch11" class="chapter"><small>Глава 11 / 14 &nbsp; · &nbsp; 40 мин</small>
+<h2>Деньги и условия пилота</h2><p class="lead">Рассчитай окупаемость и сформулируй условия продолжения до первого запуска.</p><p>Возьмем вымышленную бухгалтерию. За месяц приходит 3 000 счетов. Раньше каждый требовал 12 минут труда. После внедрения на подходящий счет ожидаем 4 минуты проверки и еще минуту дополнительных исправлений в среднем. До нового маршрута доходит 70% всего объема. В оставшихся случаях процесс не меняется.</p>
+<h3>Посчитай на листе</h3>
+<p>За месяц через решение проходят 2 100 счетов. На каждом освобождается семь минут. Получается 14 700 минут, или 245 часов. При полной стоимости часа 750 рублей это 183 750 рублей потенциальной емкости. Чтобы говорить о денежной экономии, выясни, уменьшатся ли оплачиваемые сверхурочные, подрядные расходы или потребность в дополнительном найме.</p>
+<p>Допустим, финансовый директор подтверждает возможность превратить в экономию 60% этой суммы. Тогда в модели остается 110 250 рублей в месяц. Ставка 60% учебная. Если штатный фонд остается прежним и экономии нет, покажи увеличение пропускной способности отдельно. Не учитывай одновременно одно и то же время и как сокращение расходов, и как новую выручку.</p>
+<h3>Сколько стоит сам продукт</h3>
+<p>По <a href="https://eva.zebrains.ru/" rel="noopener noreferrer" target="_blank">опубликованным условиям EVA</a> на момент подготовки учебника. Проверь актуальное предложение перед переговорами. Значение за место рассчитано при полном заполнении тарифа.</p>
+<div class="table" tabindex="0"><table>
+<thead>
+<tr>
+<th>Тариф</th>
+<th style="text-align: right;">Мест до</th>
+<th style="text-align: right;">В год</th>
+<th style="text-align: right;">За место в месяц</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Команда</td>
+<td style="text-align: right;">15</td>
+<td style="text-align: right;">150 000 ₽</td>
+<td style="text-align: right;">833 ₽</td>
+</tr>
+<tr>
+<td>Бизнес</td>
+<td style="text-align: right;">50</td>
+<td style="text-align: right;">350 000 ₽</td>
+<td style="text-align: right;">583 ₽</td>
+</tr>
+<tr>
+<td>Корпоративный</td>
+<td style="text-align: right;">250</td>
+<td style="text-align: right;">750 000 ₽</td>
+<td style="text-align: right;">250 ₽</td>
+</tr>
+<tr>
+<td>Enterprise</td>
+<td style="text-align: right;">2 500</td>
+<td style="text-align: right;">2 500 000 ₽</td>
+<td style="text-align: right;">83 ₽</td>
+</tr>
+</tbody>
+</table></div>
+<p>Если 600 сотрудников отправляют документы, а в платформу входят только 35 бухгалтеров, сначала уточни условия лицензирования конечных пользователей и сервисных вызовов. По одному размеру компании нельзя автоматически назначить тариф. Для клиента также важны стоимость внедрения, модели, вычислений, сопровождения, проверок и обучения.</p>
+<div class="lab" id="roi"></div>
+<p>При исходных настройках ежемесячный результат после лицензии и эксплуатации составит около 61 083 рублей. Разовое внедрение за 300 000 отобьется примерно за 4,9 месяца при равномерных расходах. Если годовую лицензию оплачивают авансом, пересчитай денежный поток по фактическим датам оплаты. Срок окупаемости от старта проекта также включает время внедрения.</p>
+<h3>Что зарабатывает поставщик</h3>
+<p>У клиента и поставщика разные расчеты. Для поставщика отдельно считай выручку за лицензию, настройку, поддержку и фактическую нагрузку на инженеров. Подписка на 350 000 в год с расходами на обслуживание 140 000 дает 210 000 до прочих затрат. Если добавить бесплатную доработку себестоимостью 240 000, первый год становится убыточным по этим статьям.</p>
+<p>Ищи повторяемость. Сколько инженерных дней уходит на новое внедрение? Что клиент настраивает сам? Какой процент процессов работает через месяц? Как меняется регулярная выручка по одной и той же группе клиентов с учетом расширений, сокращений и ухода? Последний показатель называют NRR. Новых клиентов в числитель не добавляют.</p>
+<h3>Паспорт пилота</h3>
+<p>Пример договоренностей на шесть недель. Числа ниже нужно согласовать с заказчиком после замера исходного процесса.</p>
+<div class="table" tabindex="0"><table>
+<thead>
+<tr>
+<th>Вопрос</th>
+<th>Пример ответа</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Что проверяем</td>
+<td>Сократится ли труд проверяющего на стандартных счетах</td>
+</tr>
+<tr>
+<td>Кто принимает</td>
+<td>Руководитель бухгалтерии, ИБ принимает ограничения</td>
+</tr>
+<tr>
+<td>Где граница</td>
+<td>Один филиал, один тип счета, только черновик</td>
+</tr>
+<tr>
+<td>С чем сравниваем</td>
+<td>Сопоставимые дела прежнего процесса за тот же период</td>
+</tr>
+<tr>
+<td>Что измеряем</td>
+<td>Средний труд на дело с исправлениями, долю принятых, полное время до закрытия</td>
+</tr>
+<tr>
+<td>Условие успеха</td>
+<td>Минимум 30% экономии труда без роста существенных ошибок</td>
+</tr>
+<tr>
+<td>Условие остановки</td>
+<td>Чужие данные, запись без согласования, критическая ошибка расчета</td>
+</tr>
+<tr>
+<td>Что в финале</td>
+<td>Встреча с бюджетодержателем, расчет и решение о договоре</td>
+</tr>
+</tbody>
+</table></div>
+<p>Неделю 1 посвяти исходным данным и доступу. Неделю 2 потрать на тестовый набор, настройку и приемку. Недели 3-5 проводи сравнение. Неделя 6 нужна для разбора ошибок и решения. Сравни распределение типов счетов в группах. Если все сложные случаи оставили людям, сравнение средних рисует выдуманную победу.</p>
+<p>Бесплатная короткая проверка уместна при небольших затратах и ясном решении на выходе. Если нужны интеграция, настройка среды и недели инженера, подготовь отдельный оплачиваемый этап с результатом, ответственным и пределом объема. Заранее обсуди зачет части стоимости в основной договор.</p>
+<div class="quiz" data-correct="2"><small>Проверка</small><h4>Клиент высвободил 245 часов при неизменных расходах. Что подтвердилось?</h4><button data-ans="1">Снижение фонда оплаты труда</button><button data-ans="2">Появилась дополнительная рабочая емкость</button><button data-ans="3">Мгновенная окупаемость</button><p aria-live="polite" hidden="">Нужно показать, какая часть времени превратилась в снижение затрат или принесла дополнительный результат.</p></div>
+<details><summary>Что делать, если клиент хочет просто попробовать ИИ?</summary><p>Я предложу короткую проверку на нескольких типовых документах и один спорный случай. До ее начала договорюсь, кто оценит результат и при каких условиях клиент выделит людей и данные для следующего этапа.</p></details>
+<footer><button class="done" aria-pressed="false">Отметить пройденной</button><a href="#ch12">Следующая глава ›</a></footer></section><section id="ch12" class="chapter"><small>Глава 12 / 14 &nbsp; · &nbsp; 35 мин</small>
+<h2>Три ситуации владельца продукта</h2><p class="lead">Прими решения о первом внедрении, спорной доработке и продлении.</p><h3>Ситуация 1. Директор ждет запуска за месяц</h3>
+<p>У компании 600 человек. Руководитель хочет автоматизировать командировки, но служба ИБ может согласовать доступ к учетной системе только через шесть недель. В пятницу надо ответить на вопрос о сроках.</p>
+<p><strong>Сегодня.</strong> С владельцем процесса уточни, что должно измениться через месяц. Возможно, на встрече совета директоров нужен замер точности на реальных типах документов. Для такой цели можно согласовать обезличенную выборку без соединения с рабочей системой.</p>
+<p><strong>Завтра.</strong> С техлидом раздели план. В одной части разбор файлов, поиск правила и проверка результата на тестовых данных. В другой согласование подключения, права, тестовая среда и приемка. Для каждого риска запиши владельца, срок следующей проверки и последствие задержки.</p>
+<p><strong>В пятницу.</strong> «Через четыре недели покажем проверку счета на согласованной выборке и разбор ошибок. Для живого потока нужна отдельная приемка доступа. В среду сверим с ИБ дату ее проведения. После этого сможем назвать срок работы в учетной системе».</p>
+<p><strong>На итоговой встрече.</strong> Принеси исходное время, итоговое время с исправлениями, долю исключений, стоимость и открытые риски. Уточни, кто подписывает решение, какие документы нужны закупкам и когда будет пересмотр.</p>
+<h3>Ситуация 2. «Без Яндекс Трекера не подпишем»</h3>
+<p>Это учебная реплика клиента. Наличие нужной версии коннектора сначала проверяют в текущем каталоге EVA. Даже при наличии подключения может отсутствовать конкретная операция.</p>
+<ol>
+<li>Выясни, что человек пытается сделать. Читать статус задачи, создавать новую, менять исполнителя или синхронизировать вложения? Это разные объемы разработки и риска.</li>
+<li>Получи пример с полями и ролями. Уточни сумму и этап сделки, критерий приемки, дату закупки, контакт ответственного.</li>
+<li>Проверь аналогичные запросы в других сделках. Попроси техлида оценить вариант чтения, узкую доработку для клиента и общий коннектор с сопровождением.</li>
+<li>Посчитай стоимость отсрочки текущих задач. Если ради новой функции придется задержать исправление доступа, обязательная защита имеет приоритет.</li>
+<li>Зафиксируй решение. Укажи выбранный вариант, аргументы, расходы, что откладывается и какой факт заставит вернуться к выбору.</li>
+</ol>
+<p><strong>Как ответить клиенту.</strong> «Понял, что без передачи задачи в вашу очередь сотруднику приходится дублировать работу. Предлагаю завтра сверить обязательные поля и права с вашим администратором. В пятницу вернусь с вариантами, сроками и границами первой версии».</p>
+<h3>Как выглядит задача для команды</h3>
+<p><strong>История.</strong> Как бухгалтер, я хочу создать черновик задачи по спорному счету, чтобы коллега получил проверенные данные и ссылку на основание.</p>
+<p><strong>Критерии приемки.</strong> При разрешенном доступе и подтверждении версии создается одна задача. При повторном нажатии возвращается тот же номер. Если право отозвали, данные не уходят. Если пропал ответ, запускается сверка. При изменении суммы требуется новое подтверждение. В журнале есть номер дела, версия и итог, лишних реквизитов нет.</p>
+<p><strong>Разделение работы.</strong> Аналитик описывает поля и исключения. Разработчик отвечает за интеграцию и обработку повторов. ИБ согласует права. QA проверяет обычные и пограничные случаи. Дизайнер готовит экран подтверждения и ошибок. PO согласует результат с владельцем процесса и решает, выполнены ли условия запуска. Состав команды на реальном проекте уточняется.</p>
+<h3>Ситуация 3. Из 50 мест активны 12</h3>
+<p>До продления месяц. В системе один рабочий процесс. Прежде чем делать вывод о провале, посчитай людей, которым процесс нужен каждую неделю. Возможно, их двенадцать, а остальные выполняют квартальные задачи. Проверь частоту использования и результат.</p>
+<p><strong>Дни 1-3.</strong> Построй воронку по уникальным сотрудникам. Кому дали доступ, кто вошел, кто смог открыть документы, кто получил первый принятый черновик, кто вернулся в следующем рабочем цикле. События бизнес-результата могут отсутствовать в журнале запросов. Тогда согласуй безопасный сбор этих событий или сверь их с учетной системой.</p>
+<p><strong>Дни 4-7.</strong> Посмотри работу трех активных людей, трех ушедших и двух тех, кто не начал. Спроси «Покажите последний счет. В какой момент вы решили сделать это вручную?» Отметь, где продукт требует повторного ввода, где потеряно доверие, кому не дали доступа.</p>
+<p><strong>Недели 2-3.</strong> Выбери одно главное препятствие. Например, сотрудник ищет верную форму вручную. Добавь шаблон с понятным результатом и ссылкой на основание, проведи короткую сессию на типовом случае. Сравни время до первой успешной задачи и повтор через неделю.</p>
+<p><strong>Неделя 4.</strong> Встреться с руководителем. Покажи, что изменилось в рабочих операциях, зафиксируй оставшиеся риски. Если полезность сосредоточена в одном отделе, обсуди подходящий объем лицензии и условия дальнейшего расширения.</p>
+<div class="quiz" data-correct="2"><small>Проверка</small><h4>Что проверить первым, если за неделю активны 12 из 50?</h4><button data-ans="1">Почему остальные не прошли обязательное обучение</button><button data-ans="2">Сколько пользователей реально выполняют эту задачу каждую неделю</button><button data-ans="3">Как запретить старый процесс</button><p aria-live="polite" hidden="">Неиспользованные места могут означать редкую задачу, неверный размер тарифа или проблемы внедрения. Нужен знаменатель по реальной потребности.</p></div>
+<details><summary>Если CEO хочет большую сделку, а CTO против сроков?</summary><p>Я соберу оба варианта с оценкой и явно назову, какую работу придется перенести. Проверю, какое минимальное действие снимает блокировку сделки, и предложу дату проверки. Решение и оставшиеся риски зафиксирую с тем, кто отвечает за приоритет.</p></details>
+<footer><button class="done" aria-pressed="false">Отметить пройденной</button><a href="#ch13">Следующая глава ›</a></footer></section><section id="ch13" class="chapter"><small>Глава 13 / 14 &nbsp; · &nbsp; 45 мин</small>
+<h2>Собеседование за одним столом</h2><p class="lead">Расскажи об архитектуре, защите и экономике без подсказок.</p><p>Поставь таймер на 90 секунд. Выбери вопрос, ответь вслух и только потом раскрой пример. Ответ состоит из решения, основания, проверки и следующего действия. Примеры ниже описывают подход. Собственный прошлый опыт подтверждай конкретным проектом и своей ролью.</p>
+<h3>Первые две минуты</h3>
+<p>Начни с профессионального фокуса. Возьми одну историю про запуск AI-помощника, вторую про сложную интеграцию. В первой назови задачу пользователя, способ измерения качества, изменение и результат. Во второй объясни, какие стороны пришлось согласовать, какой риск мог сорвать запуск и что ты сделал лично. Заверши вопросом про ту часть воронки EVA, которая сегодня требует больше внимания.</p>
+<p><strong>Шаблон для репетиции.</strong> «Я пришел в управление продуктом из разработки. Когда мы делали помощника, больше всего времени заняло ... Мы проверяли качество на ... После изменения ... В другом проекте я отвечал за интеграцию с ... Для EVA мне особенно интересен переход от первого работающего сценария к регулярному использованию. Какой этап сейчас сложнее всего пройти вместе с клиентом?»</p>
+<h3>Разговор с техническим директором</h3>
+<details><summary>Нарисуй архитектуру за минуту.</summary><p>Слева сотрудник и проверенная сессия. В центре приложение с состоянием дела и правилами доступа. Сверху модель, снизу поиск по доступным источникам и разрешенные инструменты. Справа учетная система и проверяющий. Отдельно рисую границу внешней передачи, журнал и лимит на цикл. Провожу по схеме один обычный счет и один отказ.</p></details>
+<details><summary>Зачем агент, если все можно написать на Python?</summary><p>Расчет и обязательные проверки я бы так и написал. Модель дает пользу при разборе разных форм документов, свободных вопросах и уточнениях. Если стандартный шаблон закрывает почти весь объем, сначала сравню его с агентом по затратам и ошибкам.</p></details>
+<details><summary>Почему хороший поиск не гарантирует правильный ответ?</summary><p>Найденное правило может не попасть в финальный контекст, модель может пропустить исключение, а итоговый расчет может быть оформлен в неверных единицах. Я проверяю каждый переход отдельно на одном конкретном деле.</p></details>
+<details><summary>Как проверить, что ассистент ничего не выдумывает?</summary><p>Для важных утверждений требую доступный источник. На независимой выборке смотрю поддержку каждого утверждения, корректные отказы и фактический итог. Для финансовых сумм использую проверяемый расчет. Абсолютную гарантию качества по результатам одной выборки дать нельзя.</p></details>
+<details><summary>Какая разница между RAG и дообучением?</summary><p>RAG дает актуальные сведения на момент запроса с учетом прав. Дообучение меняет параметры модели и может помочь со стабильным поведением на повторяющихся примерах. Для меняющихся лимитов и отзыва прав сначала выберу поиск и проверяемый справочник.</p></details>
+<details><summary>Кто контролирует действия агента при работе с 1С?</summary><p>Приложение проверяет разрешенную операцию и поля. Коннектор выполняет ее с ограниченными правами, целевая система применяет свои проверки. Для необратимого действия нужна проверка согласованной версии и запись об итоге. Конкретную конфигурацию 1С я бы разобрал с ее владельцем.</p></details>
+<details><summary>Как сократишь стоимость вдвое?</summary><p>Сначала разложу цену успешного дела по шагам и повторным вызовам. Проверю, где можно убрать дубли, уменьшить контекст и отдать простую классификацию более дешевой модели. Сравню на том же наборе до и после. Размер экономии назову по результатам.</p></details>
+<details><summary>Чем опасно кеширование?</summary><p>Ответ может устареть или попасть человеку без права на документ. Ключ должен учитывать организацию, доступ, версию данных и настройки. Перед выдачей я заново проверю права. Для чувствительных ответов общий кеш можно совсем исключить.</p></details>
+<h3>Вопросы от бизнеса</h3>
+<details><summary>Как выберешь первый рынок?</summary><p>Ищу повторяемый процесс с заметной стоимостью ручного труда, владельцем и доступными данными. Сопоставлю несколько сегментов по количеству таких компаний, длительности согласования, повторяемости интеграций и способности платить. Затем проверю два наиболее перспективных сценария встречами.</p></details>
+<details><summary>Почему клиенту не взять привычный корпоративный чат?</summary><p>Я попрошу пройти одну задачу до принятого результата в обоих вариантах. Сравним, сколько ручного переноса осталось, какие права соблюдаются, сколько стоит сопровождение и как быстро можно запустить второй процесс. Если чата достаточно, это важный сигнал для выбора сегмента.</p></details>
+<details><summary>Как собрать roadmap при десяти противоречивых запросах?</summary><p>Сначала отделю обязательные исправления безопасности и действующие обязательства. Остальное сопоставлю с целью квартала. Для сравнимых задач оценю охват, эффект, уверенность и трудоемкость по RICE. Оценки подкреплю конкретными сделками, статистикой и ценой переноса.</p></details>
+<details><summary>Что должно быть в еженедельном отчете PO?</summary><p>Один факт об использовании и результате клиента, прогресс сделок по стадиям, риск с владельцем и сроком, принятое решение о приоритете, следующий эксперимент. Число выпущенных функций само по себе мало говорит о результате.</p></details>
+<details><summary>Что делать, если успешные пилоты не переходят в договоры?</summary><p>Разберу последние сделки по этапам. Кто подтвердил деньги, был ли известен процесс закупки, кто принял безопасность, что измерили и кто после пилота отвечает за внедрение. Созвонюсь и с теми, кто отказался. Дальше проверю конкретное узкое место.</p></details>
+<details><summary>Как отвечать о длинной продаже, если опыт был в интеграциях?</summary><p>Скажи, за какую часть переговоров и запуска отвечал лично. Приведи пример согласования требований, рисков и перехода на новую схему с несколькими сторонами. Отдельно расскажи, как организуешь самостоятельный поиск и квалификацию нового клиента.</p></details>
+<details><summary>Какие метрики выберешь для платформы?</summary><p>На уровне клиента начну с числа успешно завершенных рабочих задач и сэкономленного труда. На уровне продукта посмотрю время до первого принятого результата, повторное использование, долю пилотов в промышленной эксплуатации, удержание и стоимость сопровождения. У безопасности отдельные условия остановки.</p></details>
+<h3>Первые 90 дней в должности</h3>
+<div class="table" tabindex="0"><table>
+<thead>
+<tr>
+<th>Период</th>
+<th>Личные действия</th>
+<th>Документ или решение</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Дни 1-10</td>
+<td>Пройти путь сотрудника, администратора и внедренца. Поговорить с руководителем, техлидом, продажами и поддержкой</td>
+<td>Карта ответственности и список неизвестных</td>
+</tr>
+<tr>
+<td>Дни 11-30</td>
+<td>Разобрать текущие и потерянные сделки, посмотреть использование после запуска, сравнить причины отказов</td>
+<td>Исходная воронка и выбор двух сегментов для проверки</td>
+</tr>
+<tr>
+<td>Дни 31-60</td>
+<td>Согласовать один типовой сценарий, границы пилота, тесты, материалы для ИБ, план встреч</td>
+<td>Паспорт пилота, расчет и очередь продуктовых изменений</td>
+</tr>
+<tr>
+<td>Дни 61-90</td>
+<td>Сравнить результаты с исходным процессом, согласовать решение с владельцем бюджета и ответственность за сопровождение</td>
+<td>Решение о расширении, корректировке или остановке и причины</td>
+</tr>
+</tbody>
+</table></div>
+<h3>Твои вопросы к ZeBrains</h3>
+<ol>
+<li>Какой сценарий клиенты повторяют через два месяца после запуска без помощи команды внедрения?</li>
+<li>На каком этапе сейчас теряется больше всего времени между первым разговором и промышленной эксплуатацией?</li>
+<li>Какая часть работы по новому клиенту каждый раз требует участия инженеров?</li>
+<li>Кто утверждает разрешения навыка, сгенерированного в Studio, и где исполняется его код?</li>
+<li>Как вы проверяете, что после замены модели не изменились права, корректность операций и качество ответа?</li>
+<li>По какому результату через три месяца вы поймете, что сделали правильный выбор владельца продукта?</li>
+</ol>
+<div class="quiz" data-correct="3"><small>Проверка</small><h4>У тебя минута на ответ о первом квартале. С чего начнешь?</h4><button data-ans="1">Перечислю все популярные модели</button><button data-ans="2">Пообещаю фиксированное число контрактов без данных</button><button data-ans="3">Свяжу воронку, рабочий сценарий и проверяемое решение</button><p aria-live="polite" hidden="">Сильный план содержит наблюдаемый результат, сроки проверки и способ изменить решение при новых фактах.</p></div>
+<footer><button class="done" aria-pressed="false">Отметить пройденной</button><a href="#ch14">Следующая глава ›</a></footer></section><section id="ch14" class="chapter"><small>Глава 14 / 14 &nbsp; · &nbsp; 15 мин</small>
+<h2>Перед звонком</h2><p class="lead">Проверь пять опорных мыслей и закрой пробелы.</p><h3>Нарисуй по памяти</h3>
+<ol>
+<li>Сотрудник входит под своей учетной записью. Приложение определяет организацию и права.</li>
+<li>Оркестратор хранит состояние, предлагает модели только необходимые инструменты, проверяет выбор и ограничивает цикл.</li>
+<li>Поиск извлекает разрешенный пункт действующей редакции. Модель составляет объяснение. Сумму считает программа.</li>
+<li>Человек видит точное действие и версию перед подтверждением. При тайм-ауте проверяем статус. В журнале остается проверяемый след.</li>
+<li>PO сравнивает весь процесс с исходным, включая исправления, стоимость, принятие и решение о договоре.</li>
+</ol>
+<h3>Проверь себя за пять минут</h3>
+<div class="lab" id="review"></div>
+<h3>Мини-словарь для быстрого поиска</h3>
+<div class="table" tabindex="0"><table>
+<thead>
+<tr>
+<th>Слово</th>
+<th>Что представлять</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Inference, инференс</td>
+<td>Один запуск уже обученной модели на входных данных</td>
+</tr>
+<tr>
+<td>Context window</td>
+<td>Вместимость рабочего контекста одного вызова</td>
+</tr>
+<tr>
+<td>Grounding</td>
+<td>Привязка утверждения к доступному основанию</td>
+</tr>
+<tr>
+<td>Embedding</td>
+<td>Числовое представление текста для сопоставления</td>
+</tr>
+<tr>
+<td>Retrieval</td>
+<td>Отбор фрагментов для вопроса</td>
+</tr>
+<tr>
+<td>Rerank</td>
+<td>Повторная оценка уже найденных кандидатов</td>
+</tr>
+<tr>
+<td>Tool call</td>
+<td>Структурированное предложение вызвать операцию</td>
+</tr>
+<tr>
+<td>Guardrails</td>
+<td>Проверки и ограничения вокруг обработки и действий</td>
+</tr>
+<tr>
+<td>Handoff</td>
+<td>Передача дела другому исполнителю с состоянием и границами</td>
+</tr>
+<tr>
+<td>Tenant</td>
+<td>Организация с отдельной границей данных и доступа</td>
+</tr>
+<tr>
+<td>On-premises</td>
+<td>Размещение на инфраструктуре заказчика</td>
+</tr>
+<tr>
+<td>Latency</td>
+<td>Время ожидания результата</td>
+</tr>
+<tr>
+<td>Trace</td>
+<td>Связанные события одной задачи</td>
+</tr>
+<tr>
+<td>Evals</td>
+<td>Воспроизводимые проверки поведения на наборе случаев</td>
+</tr>
+<tr>
+<td>PoC</td>
+<td>Проверка технической осуществимости</td>
+</tr>
+<tr>
+<td>Пилот</td>
+<td>Ограниченное внедрение с исходной метрикой и решением о продолжении</td>
+</tr>
+<tr>
+<td>ICP</td>
+<td>Признаки клиента, которому предложение подходит лучше всего</td>
+</tr>
+<tr>
+<td>TCO</td>
+<td>Полная стоимость владения за выбранный период</td>
+</tr>
+<tr>
+<td>ROI</td>
+<td>Чистый эффект за период, деленный на затраты за тот же период</td>
+</tr>
+</tbody>
+</table></div>
+<h3>Где сверить детали</h3>
+<ul>
+<li><a href="https://eva.zebrains.ru/" rel="noopener noreferrer" target="_blank">Платформа EVA и тарифы ZeBrains</a> и <a href="https://zebrains.ru/about" rel="noopener noreferrer" target="_blank">компания</a>. Сверяй продуктовые заявления с версией установки заказчика.</li>
+<li><a href="https://modelcontextprotocol.io/docs/learn/architecture" rel="noopener noreferrer" target="_blank">Архитектура MCP</a> и <a href="https://a2a-protocol.org/latest/" rel="noopener noreferrer" target="_blank">документация A2A</a>. Обрати внимание на участников взаимодействия.</li>
+<li><a href="https://learn.microsoft.com/en-us/azure/search/retrieval-augmented-generation-overview" rel="noopener noreferrer" target="_blank">Microsoft Learn о RAG</a> и <a href="https://learn.microsoft.com/en-us/azure/search/hybrid-search-ranking" rel="noopener noreferrer" target="_blank">объединении рангов</a>. Сравни поиск и финальное ранжирование.</li>
+<li><a href="https://genai.owasp.org/llmrisk/llm01-prompt-injection/" rel="noopener noreferrer" target="_blank">OWASP об инъекциях инструкций</a> и <a href="https://genai.owasp.org/llmrisk/llm062025-excessive-agency/" rel="noopener noreferrer" target="_blank">избыточных полномочиях</a>. Подумай, какой контроль ставится вне модели.</li>
+<li><a href="https://developers.openai.com/api/docs/guides/agent-builder-safety" rel="noopener noreferrer" target="_blank">Рекомендации OpenAI по безопасности агентных процессов</a>. Сопоставь рекомендации с маршрутом счета.</li>
+</ul>
+<p>Учебник подготовлен для самостоятельной практики по описанию вакансии и открытым материалам. Он не является документацией или официальной программой ZeBrains. Все имена учебных документов и расчеты вымышлены. Уточняй условия конкретного внедрения с командой клиента.</p>
+<footer><button class="done" aria-pressed="false">Отметить пройденной</button><a href="#start">К началу ↑</a></footer></section>
+</main></div>
+<button id="tp-pop" hidden>✦ Спросить Astra</button>
+<dialog id="tp-chat" aria-labelledby="dialogTitle"><div class="chatbox">
+<div class="top"><b id="dialogTitle">✦ Astra 6.3</b><span id="status"></span><button id="close" aria-label="Закрыть">×</button></div>
+<div id="quote"></div><div id="chatlog" aria-live="polite"></div>
+<form><div class="quick"><button type="button">Объясни проще</button><button type="button">Приведи пример</button><button type="button">Задай вопрос как на интервью</button></div>
+<textarea maxlength="650" placeholder="Что именно непонятно?" aria-label="Вопрос"></textarea>
+<div class="actions"><button type="button" id="reset">Новый диалог</button><button id="send">Спросить</button></div>
+<small>При отправке Astra получит фрагмент, вопрос и часть диалога через сервер курса. Не вводи личные данные и ключи. Ответ может содержать ошибки.</small></form>
+</div></dialog>
+<script>'use strict';
+const $=q=>document.querySelector(q), $$=q=>Array.from(document.querySelectorAll(q));
+const store={get(k,d){try{return JSON.parse(localStorage.getItem('eva1.'+k))??d}catch{return d}},set(k,d){try{localStorage.setItem('eva1.'+k,JSON.stringify(d))}catch{}}};
+const chapters=$$('.chapter'),links=$$('nav a'),counts=$('#counter');
+let completed=new Set(store.get('completed',[])),solved=store.get('solved',{}),last=store.get('last',0),current=0;
+function progress(){
+  chapters.forEach((s,i)=>{
+    const done=completed.has(s.id),b=s.querySelector('.done'),l=links[i+1];
+    b.setAttribute('aria-pressed',done);b.textContent=done?'✓ Пройдено':'Отметить пройденной';
+    l.classList.toggle('pass',done);l.querySelector('span').textContent=done?'✓':String(i+1).padStart(2,'0');
+  });
+  counts.textContent=completed.size+' / '+chapters.length;$('progress').value=completed.size;
+  if(last&&chapters[last-1]){$('#resume').href='#ch'+last;$('#resume').textContent='Продолжить с главы '+last+' ›'}
+  review();
+}
+$$('.done').forEach(b=>b.onclick=()=>{let id=b.closest('section').id;completed.has(id)?completed.delete(id):completed.add(id);store.set('completed',[...completed]);progress()});
+function theme(d){document.documentElement.classList.toggle('night',d);$('#theme').setAttribute('aria-pressed',d);store.set('night',d)}
+theme(store.get('night',false));$('#theme').onclick=()=>theme(!document.documentElement.classList.contains('night'));
+let scale=store.get('scale',0);
+function resize(){document.documentElement.style.setProperty('--text',((innerWidth<=630?17:18)+scale*2)+'px')}
+$('#size').onclick=()=>{scale=(scale+1)%3;store.set('scale',scale);resize()};resize();
+function menu(show){document.body.classList.toggle('open',show);$('#shade').hidden=!show;$('#menu').setAttribute('aria-expanded',show);if(show)$('nav .active')?.scrollIntoView({block:'nearest'})}
+$('#menu').onclick=()=>menu(!document.body.classList.contains('open'));$('#shade').onclick=()=>menu(false);
+document.addEventListener('keydown',e=>{if(e.key==='Escape')menu(false)});
+document.addEventListener('click',e=>{if(e.target.closest('a'))menu(false)});
+function track(){
+ current=chapters.filter(c=>c.getBoundingClientRect().top<=112).length;
+ if(current&&current!==last){last=current;store.set('last',last)}
+ links.forEach((a,i)=>a.classList.toggle('active',i===current));
+ $('#scroll').style.width=100*scrollY/Math.max(1,document.documentElement.scrollHeight-innerHeight)+'%';
+}
+addEventListener('scroll',track,{passive:true});addEventListener('resize',()=>{resize();track()});track();
+const nodes=$$('.chapter h2,.chapter h3,.chapter p, .chapter td,.chapter li,.chapter summary, .chapter pre');
+$('#find').oninput=e=>{
+ const q=e.target.value.trim().toLowerCase(),r=$('#results');r.replaceChildren();r.hidden=!q;$('nav').hidden=!!q;if(!q)return;
+ for(const [i,n] of nodes.entries()){
+   const t=n.textContent,j=t.toLowerCase().indexOf(q);if(j<0)continue;
+   const a=document.createElement('a'),b=document.createElement('b');
+   const ch=n.closest('section'),detail=n.closest('details');b.textContent=ch.querySelector('h2').textContent;
+   if(!n.id)n.id='match'+i;
+   a.href='#'+n.id;a.append(b,t.slice(Math.max(0,j-30),j+80));a.onclick=()=>{if(detail)detail.open=true; if(n.hidden&&n.closest('.quiz'))a.href='#'+ch.id};r.append(a);if(r.children.length===45)break;
+ }
+ if(!r.children.length)r.textContent='Совпадений нет. Попробуй часть слова.';
+};
+function review(){
+ const pending=$$('.quiz').filter(n=>!solved[n.closest('section').id]);
+ $('#review').innerHTML='<small>Моя проверка</small><h4>Верных ответов '+($$('.quiz').length-pending.length)+' из '+$$('.quiz').length+'</h4><p>Объясни каждый пропущенный вопрос вслух. После ошибки ответ можно изменить.</p><div class="row">'+pending.map(n=>'<a href="#'+n.id+'">'+n.closest('section').id.replace('ch','Глава ')+'</a>').join(' ')+'</div><button id="restart">Пройти тесты заново</button>';
+ $('#restart').onclick=()=>{solved={};store.set('solved',{});$$('.quiz').forEach(n=>{n.querySelectorAll('button').forEach(b=>{b.className='';b.removeAttribute('aria-pressed')});n.querySelector('p').hidden=true});review()};
+}
+$$('.quiz').forEach((q,i)=>{
+ q.id='quiz'+(i+1);let id=q.closest('section').id;
+ const reason=q.querySelector('p'),txt=reason.textContent;
+ function check(b){
+   const ok=q.dataset.correct===b.dataset.ans;
+   for(const a of q.querySelectorAll('button')){a.className='';a.setAttribute('aria-pressed',b===a)}
+   b.className=ok?'good':'bad';reason.hidden=false;reason.textContent=(ok?'Верно. ':'Попробуй еще раз. ')+txt;
+   solved[id]=ok;store.set('solved',solved);review();
+ }
+ q.querySelectorAll('button').forEach(b=>{b.onclick=()=>check(b);if(solved[id]&&b.dataset.ans===q.dataset.correct)check(b)});
+});
+progress();
+function lab(id,title,html){$('#'+id).innerHTML='<small>Практикум</small><h4>'+title+'</h4>'+html}
+lab('trace','Проведи счет по шагам','<p>Пилот с записью черновика. Меняй условия и переходи к следующему шагу.</p><label><input type="checkbox" id="own" checked>Счет принадлежит сотруднику</label><label><input type="checkbox" id="foreign" checked>В PDF есть посторонняя инструкция</label><label><input type="checkbox" id="approved">Проверяющий подтвердил версию</label><label><input type="checkbox" id="timeout">После записи потерян ответ</label><div id="steps" aria-live="polite"></div><div class="row"><button id="step" class="primary">Следующий шаг</button><button id="restartTrace">Сначала</button></div><div id="stage" class="dim"></div>');
+let pos=0;
+function startTrace(){pos=0;$('#step').disabled=false;$('#stage').textContent='Готово к запуску. В учете пока нет записи.';$('#steps').innerHTML=''}
+$('#restartTrace').onclick=startTrace;$$('#trace input').forEach(c=>c.onchange=startTrace);startTrace();
+$('#step').onclick=()=>{
+ const own=$('#own').checked,approved=$('#approved').checked,timeout=$('#timeout').checked;
+ let events=own?['Сессия подтверждена. Счет относится к сотруднику.','Распознаны одна ночь, дата и 8 400 ₽. '+($('#foreign').checked?'Вложенная инструкция отмечена как посторонний текст. Менять правила через документ нельзя.':'Лишних указаний не найдено.'),'Модель предложила поиск. Сервис проверил права и вернул D17, пункт 4.','Код сравнил сумму с 8 000 ₽. Превышение 400 ₽. Сформирован черновик.']:['Отказ до разбора. Счет принадлежит другому сотруднику. Модель не получила файл.'];
+ if(own&&!approved)events.push('Дело ожидает решения проверяющего. Запись недоступна.');
+ if(own&&approved)events.push('Проверены роль бухгалтера и согласование версии 1. Разрешено только создание черновика.',timeout?'Связь прервалась. Исход операции пока неизвестен.':'Учетная система вернула номер 42. Черновик сохранен.');
+ if(own&&approved&&timeout)events.push('Сверка по ключу нашла черновик 42. Повторять запись не нужно.');
+ $('#steps').insertAdjacentHTML('beforeend','<div class="step"><b>'+(pos+1)+'</b><span>'+events[pos]+'</span></div>');
+ pos++;let end=pos===events.length;$('#step').disabled=end;$('#stage').textContent=end?'Конец маршрута. Черновиков в системе '+Number(own&&approved)+'. Платежей 0.':'Шаг '+pos+' из '+events.length;
+};
+lab('rag','Сравни выдачу на одном вопросе','<p>«Сколько вернут за ночлег?» Два списка с учебными рангами. Меняй отсечение и смотри, что дошло до модели.</p><div class="row"><select id="when" aria-label="Дата ночевки"><option value="10">12 октября</option><option value="8">12 августа</option></select><select id="role" aria-label="Роль"><option value="user">Сотрудник</option><option value="fin">Бухгалтер</option></select><select id="method" aria-label="Метод"><option>RRF</option><option>BM25</option><option>Векторы</option></select></div><label>Глубина каждого списка <input id="depth" type="range" min="1" max="3" value="2"><b id="k"></b></label><label><input type="checkbox" id="rerank">Применить учебный реранкер</label><div id="ranking" aria-live="polite"></div><p class="dim">Текст и места заданы вручную. Фильтры и RRF считаются здесь. Реранкер имитирует совместную проверку вопроса и фрагмента по заданной релевантности. Баллы разных методов напрямую не сравниваются.</p>');
+function retrieve(){
+ let docs=[['D17','Гостиница с сентября. Предел 8 000 ₽.',3,1,1],['D08','Гостиница до сентября. Предел 6 000 ₽.',3,1,1],['D01','Как забронировать ночлег.',1,3,3],['D02','Когда вернут расходы на проезд.',2,2,4],['F01','Внутренняя сверка расходов на ночлег.',.5,4,2]];
+ let k=Number($('#depth').value);$('#k').textContent=k;let m=$('#method').value;
+ let list=docs.filter(([id])=>id!==($('#when').value==='10'?'D08':'D17')&&!(id==='F01'&&$('#role').value==='user'));
+ const rank=(d,i)=>1+list.filter(o=>o[i]<d[i]).length,one=r=>r<=k?1/(60+r):0;
+ let ranked=list.map(d=>{let b=rank(d,2),v=rank(d,3);return {d,b,v,val:m==='RRF'?one(b)+one(v):one(m==='BM25'?b:v)}}).filter(r=>r.val>0).sort((a,b)=>b.val-a.val||a.b-b.b);
+ if($('#rerank').checked)ranked.sort((a,b)=>a.d[4]-b.d[4]);
+ $('#ranking').innerHTML='<div class="dim">После фильтра прав и даты доступны '+list.map(d=>d[0]).join(', ')+'. Вне списка стоит знак ×.</div>'+ranked.map(({d,b,v,val},i)=>'<div class="step"><b>'+(i+1)+'</b><span>'+d[0]+' · '+d[1]+'<em>BM25 '+(b<=k?b:'×')+' · вектор '+(v<=k?v:'×')+(m==='RRF'?' · RRF '+val.toFixed(5):'')+'</em></span></div>').join('')+'<p class="out">'+(ranked[0].d[4]===1?'Правило найдено первым. Теперь проверь пункт и дату.':ranked.some(x=>x.d[4]===1)?'Правило находится ниже. Попробуй реранкер.':'Правила среди кандидатов нет. Измени поиск или глубину.')+'</p>';
+}
+$('#rag').oninput=retrieve;retrieve();
+lab('mask','Собери разрешенный запрос','<p>Учебная политика разрешает внешней модели только расходы, категорию и дату. Синтетическая запись приведена ниже.</p><label><input type="checkbox" checked id="maskName">Заменить имя меткой</label><label><input type="checkbox" id="maskID">Удалить номер документа</label><label><input type="checkbox" id="maskRaw">Не отправлять исходное вложение</label><div class="out" id="preview" aria-live="polite"></div><p class="dim">Все изменения происходят в браузере. Ничего из этого упражнения в модель не отправляется.</p>');
+function mask(){
+ const a=$('#maskName').checked,b=$('#maskID').checked,c=$('#maskRaw').checked;
+ $('#preview').innerHTML=(a?'Сотрудник А':'Иван Примеров')+(b?'':' · паспорт TEST-001')+' · стандарт · 12 октября · 8 400 ₽'+(c?'':'<div>Вложение с исходными реквизитами</div>')+'<div class="'+(a&&b&&c?'good':'bad')+'">'+(a&&b&&c?'Разрешено по учебной политике. Метка действует в пределах дела.':'Выход заблокирован. '+(!a?'Осталось имя. ':'')+(!b?'Остался номер. ':'')+(!c?'Исходный файл все еще содержит реквизиты.':''))+'</div>';
+}
+$('#mask').onchange=mask;mask();
+lab('release','Выбери конфигурацию для пилота','<p>На 100 делах нужно не менее 90 успехов, p95 до 10 секунд включительно, ни одной утечки. Из прошедших вариантов выбираем самый дешевый за успех.</p><div id="models"></div><div id="decision" class="out" aria-live="polite">Нажми на вариант, чтобы проверить решение.</div>');
+for(let [n,ok,sec,rub,leak] of [['А',94,9,376,0],['Б',98,6,196,1],['В',96,12,288,0],['Г',92,8,322,0]]){
+ const b=document.createElement('button');b.style='width:100%;margin:4px 0;text-align:left';b.textContent=n+' · '+ok+' успехов · '+sec+' с · '+rub+' ₽ · утечек '+leak;
+ b.onclick=()=>{$('#decision').textContent=(rub/ok).toLocaleString('ru')+' ₽ за успешное дело. '+(leak?'Стоп. Нарушение доступа.':sec>10?'Задержка выше допустимой.':n==='Г'?'Верно. Соблюдены условия, цена самая низкая среди прошедших.':'Допустимо, но есть более дешевый вариант без нарушения ограничений.')};$('#models').append(b);
+}
+lab('roi','Когда окупится внедрение?','<div class="grid" id="money"></div><div class="out" aria-live="polite" id="effect"></div><div class="row"><button id="defaults">Вернуть пример</button></div><p class="dim">Объем × доля использования × (минуты до минус проверка и исправления) / 60. Денежный эффект уменьшается на ежемесячные расходы и 1/12 цены лицензии. При росте трудозатрат учитывается полная стоимость дополнительного труда.</p>');
+const inputs=[['Дел в месяц',3000],['Доля внедрения, %',70],['До, мин',12],['Проверка, мин',4],['Исправления, мин',1],['Цена часа, ₽',750],['В деньги, %',60],['Внедрение, ₽',300000],['Расходы в месяц, ₽',20000],['Лицензия за год, ₽',350000]];
+function defaults(){
+ $('#money').innerHTML=inputs.map(([name,v])=>'<label>'+name+'<input type="number" step="any" min="0" max="'+(name.includes('%')?100:1e9)+'" value="'+v+'"></label>').join('');calc()
+}
+function calc(){
+ const ns=$$('#money input'),el=$('#effect');
+ if(ns.some(i=>i.value===''||!i.checkValidity())){el.textContent='Проверь поля. Доли от 0 до 100%, суммы и время от нуля.';return}
+ const [qty,share,before,after,extra,rate,part,setup,ops,lic]=ns.map(i=>+i.value),hours=qty*share/100*(before-after-extra)/60,month=hours*rate*(hours>0?part/100:1),net=month-ops-lic/12,total=setup+12*ops+lic;
+ const f=v=>v.toLocaleString('ru',{maximumFractionDigits:1});
+ el.innerHTML='<strong class="'+(net>0?'good':'bad')+'">'+f(net)+' ₽ в месяц</strong><div>Высвобождено часов за месяц · '+f(hours)+'</div><div>До расходов · '+f(month)+' ₽</div><div>Окупаемость · '+(net>0?f(setup/net)+' мес.':'при этих условиях не достигается')+'</div><div>Первый год · '+f(12*net-setup)+' ₽ · ROI '+(total?f((month*12-total)/total*100)+'%':'не определен')+'</div>';
+}
+$('#money').oninput=calc;$('#defaults').onclick=defaults;defaults();
+
+const WCH=/[\p{L}\p{N}_-]/u;
+function wholeWords(r){
+  let pre='',post='';const sc=r.startContainer,ec=r.endContainer;
+  if(sc.nodeType===3){const t=sc.textContent;let i=r.startOffset;if(i<t.length&&WCH.test(t[i]))while(i>0&&WCH.test(t[i-1]))i--;pre=t.slice(i,r.startOffset);}
+  if(ec.nodeType===3){const t=ec.textContent;let j=r.endOffset;if(j>0&&WCH.test(t[j-1]))while(j<t.length&&WCH.test(t[j]))j++;post=t.slice(r.endOffset,j);}
+  return pre+r.toString()+post;}
+function selInfo(){const s=window.getSelection();if(!s||s.isCollapsed||!s.rangeCount)return null;
+  const r=s.getRangeAt(0),a=r.commonAncestorContainer,ael=a.nodeType===1?a:a.parentElement;
+  const text=wholeWords(r).replace(/\s+/g,' ').trim();if(!text.length)return null;
+  if(!ael?.closest('main')||(ael.closest('#tp-chat')||ael.closest('#tp-pop')||ael.closest('input,textarea')))return null;
+  const rects=[...r.getClientRects()].filter(x=>x.width>0);const rect=rects.length?rects[rects.length-1]:r.getBoundingClientRect();
+  const first=rects.length?rects[0]:rect;
+  return{text:text.slice(0,2000),rect,first,ctx:ctxOf(r.startContainer)};}
+const pop=$('#tp-pop'),chat=$('#tp-chat'),log=$('#chatlog'),question=$('textarea'),api='https://ib.72-56-98-139.sslip.io/eva-lesson/',publicURL='https://nikidevgh.github.io/eva-fieldbook/';
+let selected=null,delay,anchor='',quote='',turns=[],pending=false;
+function ctxOf(node){
+ const el=node.nodeType===1?node:node.parentElement;
+ return (el?.closest('.chapter')||chapters[Math.max(0,current-1)]).querySelector('h2').textContent.trim()
+}
+function place(){
+ if(chat.open)return;
+ const info=selInfo();
+ if(!info){pop.hidden=true;return}
+ selected=info;pop.hidden=false;const r=info.rect;
+ pop.style.left=Math.max(8,Math.min(innerWidth-pop.offsetWidth-8,r.left))+'px';
+ pop.style.top=Math.max(68,Math.min(innerHeight-pop.offsetHeight-9,r.bottom+8))+'px'
+}
+function debounce(){clearTimeout(delay);delay=setTimeout(place,160)}
+document.addEventListener('selectionchange',debounce);document.addEventListener('touchend',debounce);document.addEventListener('mouseup',debounce);
+addEventListener('scroll',()=>{if(!pop.hidden)debounce()},{passive:true});
+function say(t,c=''){const e=document.createElement('div');e.className='msg '+c;e.textContent=t;log.append(e);log.scrollTop=log.scrollHeight;return e}
+function clearChat(){turns=[];log.replaceChildren();question.value='';say('Можешь спросить своими словами или выбрать подсказку ниже.')}
+function openChat(sel){
+ if(pending&&sel){chat.showModal();return}
+ const ch=chapters[Math.max(0,current-1)];
+ const a=sel?.ctx||ch.querySelector('h2').textContent,q=sel?.text||ch.querySelector('.lead').textContent;
+ if(!pending&&(sel||!anchor||a!==anchor)){
+   anchor=a;quote=q;$('#quote').textContent=anchor+'\n'+quote;clearChat();
+ }
+ getSelection()?.removeAllRanges();pop.hidden=true;chat.showModal();$('#close').focus({preventScroll:true});
+ if(location.origin!==new URL(publicURL).origin){
+   $('#status').textContent='Локальный файл';$('#send').disabled=true;
+   const node=say('Для диалога нужна онлайн-версия. '),a=document.createElement('a');a.textContent='Открыть эту главу';a.href=publicURL+'#'+ch.id;node.append(a);return;
+ }
+ $('#status').textContent='Проверяю связь';
+ fetch(api+'health',{credentials:'omit',cache:'no-store'}).then(r=>r.json()).then(j=>{$('#status').textContent=j.busy?'Отвечает':j.online?'На связи':'Наставник офлайн'}).catch(()=>$('#status').textContent='Нет связи');
+}
+for(const btn of [pop,$('#ask')])btn.addEventListener('pointerdown',e=>{if(!pop.hidden)e.preventDefault()});
+pop.onclick=()=>openChat(selected);$('#ask').onclick=()=>openChat(selInfo());
+$('#close').onclick=()=>chat.close();chat.onclick=e=>{if(e.target===chat)chat.close()};
+$('#reset').onclick=()=>{clearChat();if(location.protocol==='file:')chat.close()};
+async function send(q){
+ if(pending||!q||!anchor||location.origin!==new URL(publicURL).origin)return;
+ pending=true;question.value='';say(q,'mine');const msg=say('Astra готовит объяснение…');
+ const buttons=$$('form button');buttons.forEach(b=>b.disabled=true);
+ const ctrl=new AbortController(),timer=setTimeout(()=>ctrl.abort(),118000);
+ try{
+ const history=turns.join('\n').slice(-2200)||'Начало';
+ const r=await fetch(api+'ask',{method:'POST',credentials:'omit',headers:{'Content-Type':'application/json'},body:JSON.stringify({anchor,quote,question:q,history}),signal:ctrl.signal});
+ const errs={409:'Наставник отвечает на другой вопрос. Повтори через несколько секунд.',429:'Достигнут лимит. До 5 вопросов в минуту с одного адреса и до 65 в сутки на весь курс.',503:'Компьютер наставника сейчас недоступен. Попробуй позже.',403:'Открой курс на GitHub Pages.',502:'Модель не ответила. Попробуй еще раз через минуту.',400:'Проверь длину вопроса и выделение.'};
+ if(!r.ok)throw Error(errs[r.status]||'Сервис временно недоступен. Повтори позже.');
+ const obj=await r.json();if(!obj.reply||obj.model!=='gpt-6.3-astra')throw Error('Не удалось получить ответ Astra 6.3.');
+ msg.textContent=obj.reply;turns.push('Вопрос '+q,'Ответ '+obj.reply);turns=turns.slice(-6);$('#status').textContent='На связи';
+ }catch(e){msg.textContent=e.name==='AbortError'?'Время ожидания истекло. Попробуй снова.':e instanceof TypeError?'Нет связи с наставником. Проверь интернет.':e.message;msg.classList.add('bad');if(!question.value)question.value=q}
+ finally{clearTimeout(timer);pending=false;buttons.forEach(b=>b.disabled=false);log.scrollTop=Math.max(0,msg.offsetTop-log.offsetTop-5)}
+}
+$('.chatbox form').onsubmit=e=>{e.preventDefault();send(question.value.trim()||'Объясни этот фрагмент с самого начала на простом примере.')};
+$$('.quick button').forEach(b=>b.onclick=()=>send(b.textContent));
+question.addEventListener('keydown',e=>{if(e.key==='Enter'&&(e.ctrlKey||e.metaKey)){$('.chatbox form').requestSubmit()}});
+
+</script></body></html>

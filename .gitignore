@@ -1,0 +1,16 @@
+*
+!/.gitignore
+!/docs/
+!/docs/index.html
+!/docs/.nojekyll
+!/README.md
+!/course.md
+!/build.py
+!/layout.html
+!/style.css
+!/app.js
+!/bridge/
+!/bridge/worker.py
+!/bridge/relay.py
+!/bridge/README.md
+!/tests.py
