@@ -773,6 +773,12 @@ for(const btn of [pop,$('#ask')])btn.addEventListener('pointerdown',e=>{if(!pop.
 pop.onclick=()=>openChat(selected);$('#ask').onclick=()=>openChat(selInfo());
 $('#close').onclick=()=>chat.close();chat.onclick=e=>{if(e.target===chat)chat.close()};
 $('#reset').onclick=()=>{clearChat();if(location.protocol==='file:')chat.close()};
+function tutorExcerpt(){
+ const roles='Учебная компания «Маяк». Автор заявки №417 это безымянный сотрудник, он просит второй монитор для сверки таблиц и забыл указать офис. Олег работает оператором поддержки и отвечает этому сотруднику. Олег не автор заявки. Ирина руководит поддержкой. По пункту 4.2 редакции 3 нужны офис и рабочая задача, затем согласование руководителя. EVA готовит черновик, Олег его проверяет и отправляет. Объясни на том же кейсе, что решить и проверить владельцу продукта. Один новый термин за раз. Без тире, простыми словами.';
+ const point=pages[pos].querySelector('h3').textContent;
+ const context=current>=13?' При расчетах в месяц 1200 заявок. Вручную 10 минут, шаблон 8, EVA 5. Оплачивается 60% высвобожденного времени по 900 ₽/час. У шаблона запуск 36000 и 3600 в месяц, у EVA запуск 180000 или 120000 и 24000 в месяц. Все цифры учебные.':'';
+ return (roles+context+' Тема шага '+point+'. Выделенный фрагмент '+quote).slice(0,2000)
+}
 async function send(q){
  if(pending||!q||!anchor||location.origin!==new URL(publicURL).origin)return;
  pending=true;question.value='';say(q,'mine');const msg=say('Astra готовит объяснение…');
@@ -780,7 +786,7 @@ async function send(q){
  const ctrl=new AbortController(),timer=setTimeout(()=>ctrl.abort(),118000);
  try{
  const history=turns.join('\n').slice(-2200)||'Начало';
- const r=await fetch(api+'ask',{method:'POST',credentials:'omit',headers:{'Content-Type':'application/json'},body:JSON.stringify({anchor,quote:('Учебный клиент Маяк. Олег обрабатывает запрос на второй монитор. В нем есть задача, но нет офиса. Объясни, какое решение принимает владелец продукта и что проверить. Оставайся в этом примере. Не упоминай будущие итоги без вопроса о них. Тема шага '+pages[pos].querySelector('h3').textContent+'. Фрагмент '+quote).slice(0,2000),question:q,history}),signal:ctrl.signal});
+ const r=await fetch(api+'ask',{method:'POST',credentials:'omit',headers:{'Content-Type':'application/json'},body:JSON.stringify({anchor,quote:tutorExcerpt(),question:q,history}),signal:ctrl.signal});
  const errs={409:'Наставник отвечает на другой вопрос. Повтори через несколько секунд.',429:'Достигнут лимит. До 5 вопросов в минуту с одного адреса и до 65 в сутки на весь курс.',503:'Компьютер наставника сейчас недоступен. Попробуй позже.',403:'Открой курс на GitHub Pages.',502:'Модель не ответила. Попробуй еще раз через минуту.',400:'Проверь длину вопроса и выделение.'};
  if(!r.ok)throw Error(errs[r.status]||'Сервис временно недоступен. Повтори позже.');
  const obj=await r.json();if(!obj.reply||obj.model!=='gpt-6.3-astra')throw Error('Не удалось получить ответ Astra 6.3.');
