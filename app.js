@@ -179,3 +179,6 @@ $('.chatbox form').onsubmit=e=>{e.preventDefault();send(question.value.trim()||'
 $$('.quick button').forEach(b=>b.onclick=()=>send(b.textContent));
 question.addEventListener('keydown',e=>{if(e.key==='Enter'&&(e.ctrlKey||e.metaKey)){$('.chatbox form').requestSubmit()}});
 
+$('#phone').onclick=()=>$('#qr').showModal();
+$('#closeQR').onclick=()=>$('#qr').close();
+$('#qr').onclick=e=>{if(e.target===$('#qr'))$('#qr').close()};

@@ -5,7 +5,7 @@
 <title>Агенты EVA · Практикум для Product Owner</title>
 <style>{{css}}</style></head>
 <body>
-<header><div class="bar"><button id="menu" aria-label="Оглавление" aria-expanded="false">☰</button><a class="brand" href="#start"><svg viewBox="0 0 34 34" width="31" aria-hidden="true"><rect width="34" height="34" rx="9" fill="#2458df"/><path d="M7 12 L17 7 27 12 17 17Z M7 17l10 5 10-5 M7 22l10 5 10-5" fill="none" stroke="white" stroke-width="2.2" stroke-linejoin="round"/></svg> EVA<span> / </span>Практикум</a><div class="spacer"></div><button id="size" aria-label="Размер шрифта">Аа</button><button id="theme" aria-label="Темная тема">◐</button><button id="ask">✦ Спросить Astra</button></div><i id="scroll"></i></header>
+<header><div class="bar"><button id="menu" aria-label="Оглавление" aria-expanded="false">☰</button><a class="brand" href="#start"><svg viewBox="0 0 34 34" width="31" aria-hidden="true"><rect width="34" height="34" rx="9" fill="#2458df"/><path d="M7 12 L17 7 27 12 17 17Z M7 17l10 5 10-5 M7 22l10 5 10-5" fill="none" stroke="white" stroke-width="2.2" stroke-linejoin="round"/></svg> EVA<span> / </span>Практикум</a><div class="spacer"></div><button id="phone">На телефоне</button><button id="size" aria-label="Размер шрифта">Аа</button><button id="theme" aria-label="Темная тема">◐</button><button id="ask">✦ Спросить Astra</button></div><i id="scroll"></i></header>
 <div id="shade" hidden></div>
 <div class="shell">
 <aside><div class="state"><b>Мой прогресс</b><span id="counter"></span><progress max="14" value="0"></progress></div>
@@ -20,7 +20,7 @@
 <defs><pattern id="grid" patternUnits="userSpaceOnUse" width="18" height="18"><circle fill="#7293ee" r="1.2" cx="4" cy="4"/></pattern><g id="layer"><path d="M19 122 125 67 231 122v9L125 188 19 131Z" fill="#153798" stroke="#92bbff"/><path d="M19 122 125 67 231 122 125 179Z" fill="#315ce5" stroke="#b6ceff"/></g></defs>
 <rect width="250" height="250" fill="url(#grid)" opacity=".55"/>
 <use href="#layer" y="46"/><use href="#layer" y="3"/><use href="#layer" y="-40"/>
-<path d="M680 680M35 92v88M215 92v88M125 140v86" stroke="#a9ffda" stroke-dasharray="4 4" class="flow"/>
+<path d="M35 92v88M215 92v88M125 140v86" stroke="#a9ffda" stroke-dasharray="4 4" class="flow"/>
 <g fill="#8df3c5"><circle cx="35" cy="162" r="5"/><circle cx="215" cy="118" r="5"/><circle cx="125" cy="182" r="5"/></g>
 <path d="M125 16c10 9 23 14 35 15v31q0 32-35 47-35-15-35-47V31q20-2 35-15Z" stroke="#defbea" stroke-width="2" fill="#9cf6ca"/>
 <path d="M109 59l11 12 22-24" stroke="#124387" fill="none" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/></svg>
@@ -40,6 +40,7 @@
 <p class="hint">Прогресс сохраняется в этом браузере. Для чтения без сети <a href="index.html" download="EVA.html">сохрани HTML</a>. Чат работает в онлайн-версии при доступном наставнике.</p></div>
 {{body}}
 </main></div>
+<dialog id="qr"><div class="top"><b>Открыть на телефоне</b><button aria-label="Закрыть QR" id="closeQR">×</button></div><img alt="QR-код курса" width="270" height="270" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAU0AAAFNAQAAAACsiwBpAAACiElEQVR4nO1bS46jQAx9LhhVdvRulnAT+mbAzeAIcwNyg7AYCTQhbtlV+YxmQy+KiRJ7E4eyIssu+/lDiLGRFrdVEjBRZ8aCXZfN5EwUZqxnMNZEgarpIF87qrDkwg3xoE2sgInCs1CPYsoB4h7wAX1LPTBj7XBd1nDVpwOYmD6PH4tfwxOi66+5lAq8sWj+17diPmRMyq4OjCG9As5E8Q9xi/Ik+ciMtWcUZGLvAdNPBgh1P31kZz0o7o5wSRRwJgqhReuez5B/0HSVwjG1OOqBGSt5FBS3qz7jAqAeJ2TKPCYjl0QB9/aikKLz5M8UilJWhkf4sx6N+gQNM89mLJf4uhA1I/Tyd5/A4i+gdqiAbLVElN4FxZQzMXf1UfoCac0KlihoUR6JFKphKQOJExE08yvD3IemWI+QRW62ROQSugDK9KEdCE6RuUQj4aCMueCbdv22qJco6AQLhDoZUOSxSwaujEuowDuLImabS2yKhZGKKBzFjGRRkNwFrLVoW48F8wWSf3BHhysqzP/9uriXdoHSHYVH+OgLw4IdowANj8WcyXagjg2CNs4SDgbH6bdmuXwM1XRYiWRGFC3fl0fytrLZbUbU9QysPy7AUP46/I4zVD8D/BxJ0716RSSkmV8bBJka6aNYI7HBMXaAYw69sGBBAIVGuzYb0+35BgX8IlhwK0qHKpRGqRXYRu5N3qAgBob6pLsbLY2eTddXHtM10heEASkeLr9hwb7eWiQKGh1QaL/MJ6wZ26tc+73EMsnWXqdyS/7HaUnkZxvT7ZKI+DqgCPsCgWMBBYkC2xfsti8AUD4skW8D0lidso3pkMYFZH/xQAq7OhOFGWszOROFGWszpTHWF/eF2HbsuuKVAAAAAElFTkSuQmCC"><p>Наведи камеру телефона на код или открой <a href="https://nikidevgh.github.io/eva-fieldbook/">ссылку на курс</a>.</p></dialog>
 <button id="tp-pop" hidden>✦ Спросить Astra</button>
 <dialog id="tp-chat" aria-labelledby="dialogTitle"><div class="chatbox">
 <div class="top"><b id="dialogTitle">✦ Astra 6.3</b><span id="status"></span><button id="close" aria-label="Закрыть">×</button></div>
