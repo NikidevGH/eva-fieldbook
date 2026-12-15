@@ -7,74 +7,99 @@ public="https://nikidevgh.github.io/eva-fieldbook/"
 def check(b,w,live=False):
     ctx=b.new_context(viewport=dict(width=w,height=820),has_touch=w<630,is_mobile=w<630)
     pg=ctx.new_page()
-    pg.set_default_timeout(5000)
+    pg.set_default_timeout(4000)
     errors=[]
     pg.on("pageerror",lambda e: errors.append(str(e)))
-    pg.on("requestfailed",lambda req: print("failed:",req.url[:120],req.failure))
-    r=pg.goto(public if live else (base/"docs/index.html").as_uri())
-    if live:assert r.ok,r.status
+    url=public if live else (base/"docs/index.html").as_uri()
+    response=pg.goto(url)
+    if live:assert response.ok,response.status
     q=pg.locator
-    assert q('.quiz').count()==13 and q('main section').count()==14
-    assert pg.evaluate("document.documentElement.scrollWidth<=innerWidth+1")
-    if w>720:
+    assert q('article:visible').count()==1
+    assert q('article').count()==52 and q('.chapter').count()==16
+    pg.wait_for_timeout(230)
+    assert pg.evaluate('window.scrollY')==0,pg.evaluate('window.scrollY')
+    def navigate(id):
+        pg.evaluate("id=>go(id)",id)
+    def drawer():
+        if w<=900:q('#menu').click()
+    if w>=720:
         q('#phone').click()
-        assert q('#qr').is_visible() and q('#qr img').evaluate('el=>el.naturalWidth')>100
+        assert q('#qr img').evaluate('el=>el.naturalWidth')>100
         q('#closeQR').click()
-    if w<=900: q('#menu').click()
-    q('#find').fill('маскиров')
+    q('#next').click()
+    q('#back').click()
+    q('#filecase').click();q('#helpClose').click()
+    drawer();q('#plan').click();assert "6 ч 50 мин" in q('#helpBody').inner_text();q('#helpClose').click()
+    drawer();q('#find').fill('маскиров')
     assert q('#results a').count()>0
-    q('#find').fill('')
-    q('nav a[href="#ch4"]').click()
-    q('#ch4 .done').click()
+    q('#results a').first.click()
+    assert q('.chapter.show').get_attribute('id')=='ch9'
+    navigate('ch1-3')
+    q('.show .show .quiz button').nth(0).click()
+    assert q('.quiz .bad').count()==1
+    q('.show .show .quiz button').nth(1).click()
+    assert q('.quiz .good').count()==1
+    q('#exercise summary').click()
+    q('#notes').fill('Локальная заметка')
+    q('#next').click()
     pg.reload()
-    assert q('#ch4 .done').get_attribute('aria-pressed')=='true'
-    q('#quiz1 button').nth(0).click()
-    assert q('#quiz1 .bad').count()==1
-    q('#quiz1 button').nth(1).click()
-    assert q('#quiz1 .good').count()==1
-    q('#approved').check()
-    q('#timeout').check()
-    for _ in range(7):q('#step').click()
-    assert 'системе 1' in q('#stage').inner_text()
-    q('#own').uncheck()
-    q('#step').click()
-    assert 'Отказ' in q('#steps').inner_text()
-    q('#role').select_option('fin')
-    q('#when').select_option('8')
-    q('#rerank').check()
-    assert 'D08' in q('#ranking .step').first.inner_text()
-    q('#role').select_option('user')
-    assert 'F01' not in q('#ranking').inner_text()
-    q('#maskID').check();q('#maskRaw').check()
-    assert q('#preview .good').count()==1
-    q('#models button').last.click()
-    assert 'Верно' in q('#decision').inner_text()
-    assert '61083' in ''.join(q('#effect strong').inner_text().split())
-    q('#money input').nth(6).fill('0')
-    assert 'не достигается' in q('#effect').inner_text()
+    assert q('#counter').inner_text()=='1 / 16'
+    assert q('#ch2-1').is_visible()
+    drawer();q('#review').click()
+    assert 'Локальная заметка' in q('#helpBody').inner_text()
+    q('#helpClose').click()
+    navigate('ch5-2')
+    for _ in range(5):q('#context .primary').click()
+    assert q('#context .event').count()==5
+    navigate('retrieval')
+    q('#valid').check();q('#meaning').check()
+    assert '4.2' in q('#list div').first.inner_text()
+    navigate('run')
+    for _ in range(6):q('#run .primary').click()
+    assert 'Подскажите' in q('#run .event').nth(4).inner_text()
+    q('#allowed').uncheck();q('#run .primary').click()
+    assert 'отклонен' in q('#run .walk').inner_text()
+    navigate('mask')
+    q('#omit').check();q('#scrub').check()
+    assert q('#payload .good').count()==1
+    navigate('release')
+    q('#release button').nth(1).click()
+    assert 'Проходит' in q('#release .out').inner_text()
+    navigate('money')
+    assert 'совпала' in q('#effect').inner_text()
+    q('#newFee').click()
+    assert '60000' in ''.join(q('#effect strong').inner_text().split())
+    q('#cash').fill('0');assert 'убыточны' in q('#effect').inner_text()
+    navigate('exam')
+    q('#startTimer').click();q('#another').click()
+    q('#exam summary').click()
+    assert 'скрипт' in q('#exam details').inner_text()
     q('#theme').click();q('#size').click()
-    assert pg.evaluate("document.documentElement.scrollWidth<=innerWidth+1")
-    q('#ch13 summary').first.click()
-    assert q('#ch13 details[open]').count()==1
-    el=q('#ch6 strong').first
+    widths=pg.evaluate("""()=>pages.map(p=>{go(p.id,false);return [p.id,document.documentElement.scrollWidth,innerWidth,document.querySelectorAll('article.show').length]}).filter(([id,a,b,n])=>a>b+1||n!==1)""")
+    assert not widths,widths
+    if w==390 and not live:
+        pg.screenshot(path='step.png')
+    navigate('ch6-1')
+    el=q('#ch6-1 strong').first
     el.scroll_into_view_if_needed()
     el.evaluate("""el=>{const s=getSelection(),r=document.createRange();r.selectNodeContents(el);s.removeAllRanges();s.addRange(r)}""")
     q('#tp-pop').wait_for()
     if w<630:q('#tp-pop').tap()
     else:q('#tp-pop').click()
     assert q('#tp-chat').is_visible()
-    assert 'Retrieval' in q('#quote').inner_text()
+    assert 'RAG' in q('#quote').inner_text()
     if live:
-        print("Sending question on published site",flush=True)
-        q("textarea").fill('Объясни по-простому, как RAG помогает найти лимит гостиницы в регламенте.')
+        q('textarea').fill('Зачем мне как владельцу продукта проверять источник ответа на заявку о втором мониторе?')
         with pg.expect_response(lambda r:r.url.endswith('/ask') and r.request.method=='POST',timeout=120000) as res:
             q('#send').click()
         response=res.value
-        print(response.status,response.text()[:370],flush=True)
+        print(response.status,flush=True)
         assert response.ok
-        assert response.json()['model']=='gpt-6.3-astra'
+        data=response.json()
+        assert data['model']=='gpt-6.3-astra'
         pg.wait_for_function("!document.querySelector('#send').disabled")
         assert len(q('#chatlog .msg').last.inner_text())>80
+        print(data["reply"][:420])
     q('#close').click()
     assert not errors,errors
     print('PASS',w,live,flush=True)
@@ -86,4 +111,3 @@ if __name__=="__main__":
         else:
             for w in [1340,390,320,768]:check(browser,w)
         browser.close()
-

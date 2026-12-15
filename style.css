@@ -153,3 +153,62 @@ nav span{white-space:nowrap;flex-shrink:0;min-width:2ch}
 #qr p{font-size:16px;margin:0}
 #qr .top{justify-content:space-between}
 @media(max-width:720px){#phone{display:none}}
+body.ready .chapter:not(.show),body.ready article:not(.show){display:none}
+body.ready section>h2,body.ready section>.lead{display:none}
+main{max-width:760px;line-height:1.67;padding-top:34px}
+section.chapter{margin:0;padding:0;border:0;max-width:none}
+article{animation:appear .24s ease}
+#route{color:var(--blue);font-size:15px;font-weight:650;letter-spacing:.1px;margin:-3px 0 6px}
+.context{display:flex;align-items:center;justify-content:space-between;font-size:14px;color:var(--muted)}
+#filecase,aside>button{font-size:14px;padding:8px 11px;background:var(--tint);border-color:transparent;color:var(--blue);font-weight:600}
+#piece{display:flex;align-items:center;font-size:13px;color:var(--muted);gap:8px;margin-bottom:25px;padding-bottom:15px;border-bottom:1px solid var(--line)}
+#piece a{display:block;width:34px;padding:10px 0}
+#piece a:after{content:"";display:block;width:100%;height:4px;background:var(--line);border-radius:8px}
+#piece a.lit:after,#piece a:hover:after{background:var(--blue)}
+article h3{margin:0 0 .76em;line-height:1.14;font-size:clamp(30px,3vw,42px);letter-spacing:-.043em;font-weight:730}
+article p{margin-bottom:1.1em}
+aside{padding-top:26px}
+nav a{font-size:14px;padding:9px 10px}
+nav a.active{background:var(--tint);color:var(--blue)}
+nav small{margin-top:22px}
+aside>button{font-size:13px;padding:8px}
+.paper{border:1px solid var(--line);border-radius:14px;padding:23px;background:var(--panel);margin:24px 0;box-shadow:0 6px 21px #082b6506}
+.paper p{font-size:1.1em;margin:10px 0 0;line-height:1.5}
+.paper em{margin-top:15px}
+.paper small{color:var(--good)}
+.lab{font-size:.96em;border-color:var(--line)}
+.lab h4,.quiz h4{font-size:1.13em;letter-spacing:-.01em;line-height:1.35}
+.lab button[data-op]{width:100%;text-align:left;margin-top:8px}
+.lab button[aria-pressed=true]{color:var(--blue);border-color:var(--blue)}
+.lab em{margin:8px 0;font-size:14px}
+.lab .out p{margin:10px 0 0}
+.lab label{font-size:16px}
+#money label{justify-content:space-between;flex-wrap:wrap}
+#money input{width:128px}
+.event{padding:14px 0;border-top:1px solid var(--line)}
+.event b{color:var(--blue)}
+.walk{margin-bottom:10px}
+.timebar{padding:9px 0}
+.timebar b{float:right}
+.timebar i{display:block;background:var(--blue);height:7px;border-radius:4px;margin:6px 0}
+#help{width:min(590px,96vw);padding:24px}
+#help .top{font-size:20px;justify-content:space-between;margin-bottom:14px}
+#helpClose{font-size:22px;padding:5px 13px}
+#help a{display:block;line-height:1.45;margin:12px 0 14px}
+#help p{white-space:pre-wrap}
+#notes{margin-top:10px}
+#exercise details[open]{padding-bottom:18px}
+#exercise label,#exercise textarea,#exercise em{display:block;margin-left:20px;width:calc(100% - 40px);font-size:16px}
+#exercise em{font-size:13px}
+#coming{text-align:right;font-size:14px;line-height:1.5;color:var(--muted)}
+#next,#back{min-height:44px}
+#next{padding:11px 22px}
+footer{padding-top:20px;border-top:1px solid var(--line);margin-top:22px;font-size:16px}
+.brand{font-size:17px}
+#tp-chat form textarea{font-size:16px}
+@media(max-width:900px){main{margin:auto}}
+@media(max-width:630px){main{padding-top:18px}.brand{font-size:0}.context{font-size:13px}#filecase{padding:7px;font-size:13px}#route{margin:4px 0}#piece{margin-bottom:18px;padding-bottom:9px}article h3{font-size:1.7em}#next,#back{font-size:14px;padding:10px 13px}.lab,.paper{padding:16px}.lab button{font-size:15px}#help{width:100%;padding:20px}#exercise label,#exercise textarea,#exercise em{margin-left:15px;width:calc(100% - 30px)}}
+@media(prefers-reduced-motion:reduce){article{animation:none}}
+@media print{body.ready .chapter:not(.show),body.ready article:not(.show),body.ready section>h2,body.ready section>.lead{display:block}#route,#piece,.context,#exercise,#coming{display:none}}
+
+#intro{border-radius:11px;background:var(--tint);padding:13px 17px;font-size:15px;line-height:1.55;margin-bottom:24px}#intro a{white-space:nowrap}article{scroll-margin-top:185px}aside>button+button{margin-left:5px}.lab{scroll-margin-top:12px}#help .top{font-size:18px}nav a{min-height:38px}#piece a:focus-visible{outline-offset:0}#route{margin-top:5px}
