@@ -212,3 +212,38 @@ footer{padding-top:20px;border-top:1px solid var(--line);margin-top:22px;font-si
 @media print{body.ready .chapter:not(.show),body.ready article:not(.show),body.ready section>h2,body.ready section>.lead{display:block}#route,#piece,.context,#exercise,#coming{display:none}}
 
 #intro{border-radius:11px;background:var(--tint);padding:13px 17px;font-size:15px;line-height:1.55;margin-bottom:24px}#intro a{white-space:nowrap}article{scroll-margin-top:185px}aside>button+button{margin-left:5px}.lab{scroll-margin-top:12px}#help .top{font-size:18px}nav a{min-height:38px}#piece a:focus-visible{outline-offset:0}#route{margin-top:5px}
+/* Participants are always named. Colors only reinforce the text labels. */
+:root{--their:#f0f3f5;--person:#394e65;--summary:#ebf7f1;--me:#1f51b4}
+:root.night{--their:#1a293c;--person:#c7d8f0;--summary:#123530;--me:#a4c1ff}
+#intro{background:none;color:var(--muted);font-size:14px;padding:0;line-height:1.55}
+#route{margin:0;font-size:15px}
+#piece{margin-bottom:20px;padding-bottom:10px}
+.cast{display:flex;gap:7px;flex-wrap:wrap;margin:0 0 25px}
+.cast button{font-size:14px;line-height:1.35;text-align:left;display:flex;align-items:baseline;gap:6px;max-width:100%;padding:7px 10px;background:var(--panel);border:1px solid var(--line);border-radius:8px;overflow-wrap:normal}
+.cast button strong{color:var(--blue)}
+.cast button span{font-size:13px;color:var(--muted)}
+.cast button:hover{border-color:var(--blue)}
+.speech,.take{padding:18px 22px;line-height:1.54;margin:22px 0}
+.speech{background:var(--their);border-radius:3px 15px 15px 15px;border-left:3px solid var(--muted);margin-right:5%}
+.speech b,.take b,.paper.ticket b,.paper.rule b{display:block;color:var(--person);font-size:.92em;line-height:1.42;margin-bottom:6px;font-weight:700}
+.speech.mine-talk{background:var(--tint);border-radius:15px 3px 15px 15px;border-left:0;border-right:3px solid var(--blue);margin-left:5%;margin-right:0}
+.speech.mine-talk b{color:var(--me)}
+.speech+.speech{margin-top:-10px}
+.speech p,.take p,.paper.ticket p,.paper.rule p,.task p{margin:0}
+.take{background:var(--summary);border-radius:14px;font-size:.96em}
+.take b{color:var(--good)}
+.paper.ticket p,.paper.rule p{font-size:1em}
+.paper small{margin-bottom:10px}
+.paper.ticket b,.paper.rule b{color:var(--fg)}
+.task div{padding:12px 0;border-top:1px solid var(--line)}
+.task div:last-child{padding-bottom:0}
+.task p{font-size:.97em}
+.roleEntry{margin:14px 0;padding:13px 15px;border-radius:12px;border:1px solid var(--line)}
+.roleEntry em{font-size:14px;margin:2px 0 8px}
+.roleEntry p{margin:0}
+#help .top{position:sticky;top:-24px;z-index:1;background:var(--panel);padding:10px 0}
+#help small{margin-top:20px}
+.quiz p{border-top:1px solid var(--line);padding-top:12px}
+#helpBody .roleEntry b{color:var(--blue)}
+@media(max-width:630px){.speech,.take{padding:14px 15px;margin-top:18px;margin-bottom:18px}.speech{margin-right:10px}.speech.mine-talk{margin-left:10px}.speech+.speech{margin-top:-7px}.cast{gap:5px;margin-bottom:17px}.cast button{padding:6px 8px;font-size:13px}.cast button span{font-size:12px}#intro{font-size:13px;margin:0 0 18px}#help .top{top:-20px}.cast button{flex-wrap:wrap;row-gap:2px}#filecase{font-size:13px}.context{gap:5px}}
+@media print{.cast button{display:inline-flex}.speech,.take,.cast,.roleEntry{break-inside:avoid}}

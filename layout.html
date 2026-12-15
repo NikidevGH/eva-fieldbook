@@ -7,17 +7,17 @@
 <body><script>document.body.classList.add("ready")</script>
 <header><div class="bar"><button id="menu" aria-label="Оглавление" aria-expanded="false">☰</button><a class="brand" href="#start"><svg viewBox="0 0 34 34" width="31" aria-hidden="true"><rect width="34" height="34" rx="9" fill="#2458df"/><path d="M7 12 L17 7 27 12 17 17Z M7 17l10 5 10-5 M7 22l10 5 10-5" fill="none" stroke="white" stroke-width="2.2" stroke-linejoin="round"/></svg> EVA<span> / </span>Product Owner</a><div class="spacer"></div><button id="phone">На телефоне</button><button id="size" aria-label="Размер шрифта">Аа</button><button id="theme" aria-label="Темная тема">◐</button><button id="ask">✦ Спросить Astra</button></div><i id="scroll"></i></header>
 <div id="shade" hidden></div>
-<div class="shell">
+<div id="directory" hidden>{{directory}}</div><div class="shell">
 <aside><div class="state"><b>Мой маршрут</b><span id="counter"></span><progress max="16" value="0"></progress></div>
 <input type="search" placeholder="Найти в курсе" id="find" aria-label="Поиск"><div id="results" hidden></div>
 <button id="plan">План на сутки</button><button id="review">Мои ответы</button>
 <nav>{{nav}}</nav></aside>
 <main id="start">
-<div class="context"><span id="num"></span><button id="filecase">Заявка №417</button></div>
+<div class="context"><span id="num"></span><button id="filecase">Кто что решает</button></div>
 <div id="route"></div>
-<div id="piece"></div><div id="intro"><strong>Один клиент на весь курс.</strong> На каждом шаге попробуй ответить сам. Если застрял, выдели фразу и спроси Astra. <a href="#ch16">Сразу к репетиции</a></div>
+<div id="piece"></div><div id="intro">Учебная история. Имена и полномочия вымышлены. Нажми на имя, чтобы узнать, за что человек отвечает.</div>
 {{body}}
-<div id="exercise"><details><summary>Записать свой ответ для интервью</summary><label for="notes" id="cue"></label><textarea id="notes" rows="4" maxlength="3000" placeholder="Сформулируй решение своими словами"></textarea><em>Запись остается в этом браузере. В Astra она не отправляется.</em></details></div>
+<div id="exercise"><details><summary>Репетиция твоего ответа на собеседовании</summary><label for="notes" id="cue"></label><textarea id="notes" rows="4" maxlength="3000" placeholder="Сформулируй решение своими словами"></textarea><em>Запись остается в этом браузере. В Astra она не отправляется.</em></details></div>
 <footer><button id="back">‹ Назад</button><button class="primary" id="next"></button></footer>
 <div id="coming"></div>
 </main></div>
@@ -27,9 +27,9 @@
 <dialog id="tp-chat" aria-labelledby="dialogTitle"><div class="chatbox">
 <div class="top"><b id="dialogTitle">✦ Astra 6.3</b><span id="status"></span><button id="close" aria-label="Закрыть">×</button></div>
 <div id="quote"></div><div id="chatlog" aria-live="polite"></div>
-<form><div class="quick"><button type="button">Объясни на заявке №417</button><button type="button">Какое решение принимаю я?</button><button type="button">Задай вопрос как на интервью</button></div>
+<form><div class="quick"><button type="button">Кто что делает?</button><button type="button">Объясни на этом примере</button><button type="button">Задай вопрос как на интервью</button></div>
 <textarea maxlength="650" placeholder="Что именно непонятно?" aria-label="Вопрос"></textarea>
 <div class="actions"><button type="button" id="reset">Новый диалог</button><button id="send">Спросить</button></div>
-<small>При отправке Astra получит фрагмент, вопрос и часть диалога через сервер курса. Не вводи личные данные и ключи. Ответ может содержать ошибки.</small></form>
+<small>При отправке Astra получит фрагмент, описание ролей, вопрос и часть диалога через сервер курса. Не вводи личные данные и ключи. Ответ может содержать ошибки.</small></form>
 </div></dialog>
 <script>{{js}}</script></body></html>

@@ -1,6 +1,6 @@
 'use strict';
 const $=q=>document.querySelector(q), $$=q=>Array.from(document.querySelectorAll(q));
-const store={get(k,d){try{return JSON.parse(localStorage.getItem('eva2.'+k))??d}catch{return d}},set(k,d){try{localStorage.setItem('eva2.'+k,JSON.stringify(d))}catch{}}};
+const store={get(k,d){try{return JSON.parse(localStorage.getItem('eva3.'+k))??d}catch{return d}},set(k,d){try{localStorage.setItem('eva3.'+k,JSON.stringify(d))}catch{}}};
 const chapters=$$('.chapter'),pages=$$('article'),links=$$('nav a');
 const done=new Set(store.get('done',[])),notes=store.get('notes',{}),answers=store.get('answers',{});
 let current=1,pos=0,active,openDetail=null;
@@ -18,23 +18,24 @@ const help=$('#help'),box=$('#helpBody');
 function modal(title){menu(false);$('#helpTitle').textContent=title;box.replaceChildren();help.showModal();help.scrollTop=0}
 $('#helpClose').onclick=()=>help.close();help.onclick=e=>{if(e.target===help)help.close()};
 function ref(p,t,where=box){const a=el('a',t);a.href='#'+p.id;where.append(a);return a}
-function showCase(){
- modal('Что известно к этому шагу');
- box.append(el('p','Ты работаешь над EVA в ZeBrains. «Маяк» и все результаты проверки вымышлены. Цель продукта состоит в том, чтобы помогать оператору быстрее готовить правильный первый ответ.'));
- box.append($('.paper').cloneNode(true));
- if(pos>=3)box.append(el('p','Олег обрабатывает заявки. Ирина руководит поддержкой. Директор по операциям решает, покупать ли решение.'));
- if(pos>=7)box.append($$('#ch3 .paper')[1].cloneNode(true));
- if(pos>=8)box.append(el('p','12 операторов обрабатывают 1 200 подходящих заявок в месяц. В среднем на одну уходит 10 минут активной работы.'));
- if(current>=5)box.append(el('p','Сравниваем текущую работу, шаблон и черновик с EVA. Отправка остается ручной. Цель Ирины до 6 минут включительно без ухудшения качества.'));
- if(current>=13)box.append(el('p','В учебном пилоте среднее время составило 10, 8 и 5 минут соответственно. В каждой группе по 400 обращений.'));
- if(current>=14)box.append(el('p','При исходной цене запуска оба варианта дают 180 000 ₽ за год сверх затрат. Проверь новую цену запуска 120 000 ₽ в уроке 13.'));
+function profile(key){
+ const item=$('#who-'+key).cloneNode(true);item.removeAttribute('id');item.className='roleEntry';box.append(item)
 }
+function showCase(){
+ modal('Кто что решает');
+ box.append(el('p','Это распределение ролей относится к учебной истории. В ZeBrains уточни полномочия у будущего руководителя.'));
+ const here=$$('article.show [data-who]').map(b=>b.dataset.who);
+ box.append(el('small','В этом шаге'));here.forEach(profile);
+ box.append(el('small','Другие участники'));
+ for(const item of $$('#directory > div')){const key=item.id.slice(4);if(!here.includes(key))profile(key)}
+}
+$$('button[data-who]').forEach(btn=>btn.onclick=()=>{modal('Роль в учебном примере');profile(btn.dataset.who);const b=el('button','Показать всех участников');b.onclick=()=>{help.close();showCase()};box.append(b)});
 $('#filecase').onclick=showCase;
 $('#plan').onclick=()=>{
  modal('План на сутки');
  box.append(el('p','Начинай с первого разговора. На каждом шаге сначала попробуй принять решение сам, потом сверяйся с разбором. Заложи {{duration}} на курс вместе с практикой и время на перерывы.'));
  [[1,'Утро · Найти проблему и задать цель'],[5,'До обеда · Собрать решение с инженером'],[10,'Днем · Поставить задачу и провести пилот'],[13,'После перерыва · Посчитать сделку'],[16,'Вечером · Репетиция с таймером']].forEach(([n,t])=>ref(chapters[n-1],t));
- box.append(el('p','После сна повтори один маршрут. Что написал сотрудник, что Олег делает вручную, что берет на себя EVA и почему результат стоит денег. Время на кнопке урока относится ко всему уроку.'));
+ box.append(el('p','После сна повтори один маршрут. Что написал Павел, что Олег делает вручную, что берет на себя EVA и почему результат стоит денег. Время на кнопке урока относится ко всему уроку.'));
  const a=el('a','Сохранить курс для чтения без сети');a.href='index.html';a.download='EVA-PO.html';if(location.protocol!=='file:')box.append(a)
 };
 $('#review').onclick=()=>{
@@ -104,18 +105,29 @@ $$('.quiz').forEach(q=>{
  answers[id]=b.dataset.ans;store.set('answers',answers)}
  q.querySelectorAll('button').forEach(b=>{b.onclick=()=>select(b);if(answers[id]===b.dataset.ans)select(b)})
 });
-function lab(id,title,html){$('#'+id).innerHTML='<small>Заявка №417 · Практика</small><h4>'+title+'</h4>'+html}
+function lab(id,title,html){$('#'+id).innerHTML='<small>Попробуй сам</small><h4>'+title+'</h4>'+html}
 function choose(id,title,options){
  lab(id,title,options.map(([a],i)=>'<button data-op="'+i+'">'+a+'</button>').join('')+'<div class="out" aria-live="polite" hidden></div>');
  const out=$('#'+id+' .out');
  $$('#'+id+' button').forEach((b,i)=>b.onclick=()=>{out.hidden=false;out.textContent=options[i][1];$$('#'+id+' button').forEach(n=>n.setAttribute('aria-pressed',n===b))})
 }
-choose('compose','Что нужно уточнить у сотрудника?',[
+choose('dates','Чье это решение? Выбери, что хочешь уточнить.',[
+ ['Когда директор ждет материал?','Ирина сообщает дату защиты бюджета. Анна передает ее тебе. Этот день важен для клиента.'],
+ ['Кто скажет, сколько займет подключение?','Денис и разработчики проверят систему и оценят работу. Затем с учетом доступности команды и зависимостей можно составить прогноз даты.'],
+ ['Кто может изменить существующие обязательства?','В этом примере ты приносишь Марине оценку, цену задержки других задач и варианты. Решение о переносе принимает Марина.'],
+ ['Что я могу подтвердить сейчас?','Ты можешь предложить показ на тестовом примере, поскольку Денис подтвердил его осуществимость. С Ириной договоришься, подходит ли ей такой материал.']
+]);
+choose('hours','Ирина выбирает между EVA и шаблоном. Сколько дополнительных часов в месяц даст EVA?',[
+ ['40 часов','Столько освобождает шаблон относительно работы вручную. Сравни 160 часов с шаблоном и 100 с EVA.'],
+ ['60 часов','Верно. Из 160 часов работы с шаблоном вычти 100 часов с EVA.'],
+ ['100 часов','Ты сравнил EVA с исходным процессом. Директор просил сравнить с шаблоном, который уже экономит 40 часов.']
+]);
+choose('compose','Что Олег должен спросить у Павла?',[
  ['Офис и причину','Причина уже есть. Лишний вопрос заставит сотрудника повториться.'],
  ['Только офис','Верно. Для следующего шага уже есть рабочая задача, а согласование еще впереди.'],
  ['Срок, к которому нужна техника','Срок может быть полезен для планирования, но пункт 4.2 не требует его для передачи руководителю.']]);
 $('#times').innerHTML='<small>Труд на одно обращение</small>'+[['Прочитать заявку',2],['Найти и сверить правило',4],['Составить ответ',3],['Проверить и отправить',1]].map(([a,b])=>'<div class="timebar">'+a+'<b>'+b+' мин</b><i style="width:'+b*10+'%"></i></div>').join('')+'<strong>Итого 10 минут</strong>';
-$('#draft').innerHTML='<small>Учебный экран оператора</small><h4>Дополнительный монитор</h4><p>Рабочая задача · сверка таблиц<br>Офис · не указан<br>Основание · пункт 4.2, редакция 3</p><div class="out">Подскажите, в каком офисе вам нужен второй монитор? После этого передадим заявку руководителю на согласование.</div><em>Черновик. Отправляет Олег после проверки.</em>';
+$('#draft').innerHTML='<small>Что видит Олег</small><h4>Дополнительный монитор</h4><p>Рабочая задача · сверка таблиц<br>Офис · не указан<br>Основание · пункт 4.2, редакция 3</p><div class="out"><b>Проект письма Олега Павлу</b><div>Подскажи, пожалуйста, в каком офисе тебе нужен второй монитор? После этого я передам заявку твоему руководителю на согласование.</div></div><em>EVA подготовила текст. Олег проверит его и сам решит, отправлять ли письмо.</em>';
 function walk(id,title,items){
  let n=0;
  lab(id,title,'<div class="walk" aria-live="polite"></div><button class="primary">Показать первый шаг</button> <button class="again">Сначала</button>');
@@ -125,12 +137,12 @@ function walk(id,title,items){
  $('#'+id+' .again').onclick=refresh;return refresh
 }
 walk('context','Что получила модель?',()=>[
- ['Инструкция приложения','Готовь черновик для оператора. Используй только подтвержденные условия. Не обещай выдачу.'],
- ['Сообщение сотрудника','Нужен второй монитор. Каждый день сверяю две таблицы, на одном экране неудобно.'],
+ ['Приложение передает модели задание','Готовь черновик для оператора. Используй только подтвержденные условия. Не обещай выдачу.'],
+ ['Павел пишет в поддержку','Нужен второй монитор. Каждый день сверяю две таблицы, на одном экране неудобно.'],
  ['Утвержденное основание','Пункт 4.2. Нужны офис и рабочая задача. Решение принимает руководитель.'],
  ['Результат проверки полей','Рабочая задача заполнена, офиса нет. Нужно уточнить ровно одно поле.'],
- ['Ожидаемый выход модели','Подскажите, пожалуйста, в каком офисе вам нужен второй монитор? Это черновик для проверки Олегом.']]);
-lab('retrieval','Найди подходящий пункт','<label><input id="valid" type="checkbox">Учитывать период действия</label><label><input id="meaning" type="checkbox">Добавить поиск по смыслу</label><div class="out" id="list"></div><em>Порядок задан для упражнения. Все три документа доступны Олегу. Сначала проверь срок, затем добавь поиск по смыслу.</em>');
+ ['Модель предлагает Олегу текст для Павла','Подскажи, пожалуйста, в каком офисе тебе нужен второй монитор? После этого я передам заявку твоему руководителю на согласование.']]);
+lab('retrieval','Какой пункт программа покажет Олегу первым?','<label><input id="valid" type="checkbox">Учитывать период действия</label><label><input id="meaning" type="checkbox">Добавить поиск по смыслу</label><div class="out" id="list"></div><em>Порядок задан для упражнения. Все три документа доступны Олегу. Сначала исключи устаревшие редакции, затем добавь поиск по смыслу.</em>');
 function searchExample(){
  let docs=['Старая инструкция · «Второй монитор» · редакция 2','Ремонт · «Второй монитор не включается»','Выдача · «Дополнительный дисплей» · пункт 4.2, редакция 3'];
  if($('#valid').checked)docs.shift();
@@ -146,15 +158,15 @@ choose('contract','Какая операция нужна приложению?'
 const restart=walk('run','Проверка настройки',()=>{
  const hasOffice=$('#office').checked;
  if(!$('#allowed').checked)return [['Проверка прав','Олег больше не назначен. Доступ отклонен, текст не передан модели.']];
- const rows=[['Приложение','Олег имеет доступ. Разрешено только чтение.'],['Система заявок','Нужен второй монитор. Сверяю две таблицы.'+(hasOffice?' Офис на Лесной.':'')]];
+ const rows=[['Приложение','Олег имеет доступ. Разрешено только чтение.'],['Программа показывает письмо Павла','Нужен второй монитор. Сверяю две таблицы.'+(hasOffice?' Офис на Лесной.':'')]];
  if(!$('#source').checked)return rows.concat([['Поиск','Нет действующего правила. Олег продолжает вручную.']]);
- return rows.concat([['Поиск','Найден действующий пункт 4.2. Обязательны офис и рабочая задача.'],['Модель и проверка полей',hasOffice?'Сверка таблиц, офис на Лесной. Оба поля есть.':'В тексте есть только рабочая задача. Не хватает офиса.'],['Черновик',hasOffice?'Спасибо, данные для передачи руководителю на согласование есть.':'Подскажите, в каком офисе вам нужен второй монитор?'],['Олег','Проверяет результат и сам решает, отправлять ли его. Действий от его имени не выполнено.']])
+ return rows.concat([['Поиск','Найден действующий пункт 4.2. Обязательны офис и рабочая задача.'],['Модель и проверка полей',hasOffice?'Сверка таблиц, офис на Лесной. Оба поля есть.':'В тексте есть только рабочая задача. Не хватает офиса.'],['EVA предлагает Олегу текст для Павла',hasOffice?'Спасибо! Теперь я могу передать заявку твоему руководителю на согласование.':'Подскажи, пожалуйста, в каком офисе тебе нужен второй монитор?'],['Олег проверяет черновик','Только Олег решает, отправить ли письмо Павлу. Пока программа ничего не отправила.']])
 });
-$('#run h4').insertAdjacentHTML('afterend','<label><input type="checkbox" id="allowed" checked>Олег назначен на заявку</label><label><input type="checkbox" id="office">Сотрудник указал офис</label><label><input id="source" type="checkbox" checked>Правило доступно</label>');$('#run').onchange=restart;
-lab('mask','Проверь состав внешнего запроса','<p>Для упражнения клиент разрешил передать только суть обращения. Оба источника содержат учебный телефон.</p><label><input id="omit" type="checkbox">Не брать подпись из карточки</label><label><input id="scrub" type="checkbox">Скрыть телефон в тексте</label><div class="out" id="payload"></div><em>Это демонстрация. Сведения из упражнения никуда не отправляются.</em>');
+$('#run h4').insertAdjacentHTML('afterend','<label><input type="checkbox" id="allowed" checked>Олег назначен на заявку</label><label><input type="checkbox" id="office">Павел указал офис</label><label><input id="source" type="checkbox" checked>Правило доступно</label>');$('#run').onchange=restart;
+lab('mask','Какие сведения получит внутренняя модель?','<p>Павел добавил телефон прямо в письмо. Такой же номер есть в подписи. ИБ согласовала передачу только сути обращения.</p><label><input id="omit" type="checkbox">Не брать подпись из карточки</label><label><input id="scrub" type="checkbox">Скрыть телефон в тексте</label><div class="out" id="payload"></div><em>Это демонстрация. Сведения из упражнения никуда не отправляются.</em>');
 function masked(){
  const a=$('#omit').checked,b=$('#scrub').checked;
- $('#payload').innerHTML='Нужен второй монитор для сверки таблиц.'+(b?'':' Мой номер TEST-417.')+(a?'':'<div>Подпись · сотрудник, телефон TEST-417</div>')+'<div class="'+(a&&b?'good':'bad')+'">'+(a&&b?'Учебная проверка пройдена.':'Выход заблокирован. В запросе остались лишние данные.')+'</div>'
+ $('#payload').innerHTML='Павел написал, что нужен второй монитор для сверки таблиц.'+(b?'':' Мой номер TEST-417.')+(a?'':'<div>Подпись Павла · телефон TEST-417</div>')+'<div class="'+(a&&b?'good':'bad')+'">'+(a&&b?'Учебная проверка пройдена.':'Выход заблокирован. В запросе остались лишние данные.')+'</div>'
 }
 $('#mask').onchange=masked;masked();
 choose('metrics','100 обращений. Где получились 90%?',[
@@ -190,7 +202,7 @@ const prompts=[
 let promptNo=0,timer=null;
 function exam(){
  clearInterval(timer);const [question,rubric]=prompts[promptNo];
- $('#exam').innerHTML='<small>Интервью · '+(promptNo+1)+' из '+prompts.length+'</small><h4>'+question+'</h4><div class="row"><button id="startTimer" class="primary">Начать · 2:00</button><button id="another">Следующий вопрос</button></div><details><summary>С чем сверить ответ</summary><p>'+rubric+'</p></details>';
+ $('#exam').innerHTML='<small>Интервьюер задает тебе вопрос · '+(promptNo+1)+' из '+prompts.length+'</small><h4>'+question+'</h4><div class="row"><button id="startTimer" class="primary">Начать · 2:00</button><button id="another">Следующий вопрос</button></div><details><summary>Что включить в твой ответ</summary><p>'+rubric+'</p></details>';
  $('#another').onclick=()=>{promptNo=(promptNo+1)%prompts.length;exam()};
  $('#startTimer').onclick=()=>{clearInterval(timer);let end=Date.now()+120000;const b=$('#startTimer');
  function tick(){let t=Math.max(0,Math.ceil((end-Date.now())/1000));b.textContent=t?Math.floor(t/60)+':'+String(t%60).padStart(2,'0')+' · заново':'Время вышло · еще раз';if(!t)clearInterval(timer)}
@@ -210,7 +222,7 @@ function selInfo(){const s=window.getSelection();if(!s||s.isCollapsed||!s.rangeC
   if(ael?.closest('#exercise, #personal')||!ael?.closest('main')||(ael.closest('#tp-chat')||ael.closest('#tp-pop')||ael.closest('input,textarea')))return null;
   const rects=[...r.getClientRects()].filter(x=>x.width>0);const rect=rects.length?rects[rects.length-1]:r.getBoundingClientRect();
   const first=rects.length?rects[0]:rect;
-  return{text:text.slice(0,2000),rect,first,ctx:ctxOf(r.startContainer)};}
+  return{text:text.slice(0,2000),rect,first,ctx:ctxOf(r.startContainer),speaker:ael?.closest('.speech')?.querySelector('b')?.textContent};}
 const pop=$('#tp-pop'),chat=$('#tp-chat'),log=$('#chatlog'),question=$('#tp-chat textarea'),api='https://ib.72-56-98-139.sslip.io/eva-lesson/',publicURL='https://nikidevgh.github.io/eva-fieldbook/';
 let selected=null,delay,anchor='',quote='',turns=[],pending=false;
 function ctxOf(node){
@@ -233,7 +245,7 @@ function clearChat(){turns=[];log.replaceChildren();question.value='';say('Мо�
 function openChat(sel){
  if(pending&&sel){chat.showModal();return}
  const ch=chapters[Math.max(0,current-1)];
- const a=sel?.ctx||ch.querySelector('h2').textContent, pg=pages[pos], q=sel?.text||pg.innerText.slice(0,1600).trim();
+ const a=sel?.ctx||ch.querySelector('h2').textContent, pg=pages[pos], q=sel?.text?(sel.speaker&&!sel.text.includes(sel.speaker)?sel.speaker+'\n':'')+sel.text:pg.innerText.slice(0,1600).trim();
  
  if(!pending&&chat.dataset.page!==pg.id){anchor='';chat.dataset.page=pg.id}
  if(!pending&&(sel||!anchor||a!==anchor)){
@@ -252,10 +264,10 @@ pop.onclick=()=>openChat(selected);$('#ask').onclick=()=>openChat(selInfo());
 $('#close').onclick=()=>chat.close();chat.onclick=e=>{if(e.target===chat)chat.close()};
 $('#reset').onclick=()=>{clearChat();if(location.protocol==='file:')chat.close()};
 function tutorExcerpt(){
- const roles='Учебная компания «Маяк». Автор заявки №417 это безымянный сотрудник, он просит второй монитор для сверки таблиц и забыл указать офис. Олег работает оператором поддержки и отвечает этому сотруднику. Олег не автор заявки. Ирина руководит поддержкой. По пункту 4.2 редакции 3 нужны офис и рабочая задача, затем согласование руководителя. EVA готовит черновик, Олег его проверяет и отправляет. Объясни на том же кейсе, что решить и проверить владельцу продукта. Один новый термин за раз. Без тире, простыми словами.';
+ const roles='Ты учишь пользователя работать владельцем продукта EVA в ZeBrains. Участники вымышлены. Марина руководит пользователем и утверждает перенос обязательств. Анна ведет отношения с клиентом, не назначает срок. Денис с разработчиками оценивает работу. В «Маяке» Ирина руководит поддержкой, Олег отвечает Павлу. Павел просит второй монитор для сверки таблиц, не указал офис. Пункт 4.2 требует оба поля, затем решение руководителя Павла. Директор по операциям утверждает покупку EVA. Объясни только этот шаг: кто, кому, зачем, что вправе решить. Каждую реплику предваряй прямой подписью говорящего и адресата. Не вводи новых персонажей.';
  const point=pages[pos].querySelector('h3').textContent;
  const context=current>=13?' При расчетах в месяц 1200 заявок. Вручную 10 минут, шаблон 8, EVA 5. Оплачивается 60% высвобожденного времени по 900 ₽/час. У шаблона запуск 36000 и 3600 в месяц, у EVA запуск 180000 или 120000 и 24000 в месяц. Все цифры учебные.':'';
- return (roles+context+' Тема шага '+point+'. Выделенный фрагмент '+quote).slice(0,2000)
+ return (roles+context+' Тема шага '+point+'. Фрагмент '+quote).slice(0,2000)
 }
 async function send(q){
  if(pending||!q||!anchor||location.origin!==new URL(publicURL).origin)return;

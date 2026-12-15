@@ -28,7 +28,22 @@ def check(b,w,live=False):
         q('#closeQR').click()
     q('#next').click()
     q('#back').click()
-    q('#filecase').click();q('#helpClose').click()
+    assert q('.speech').count()>=90 and q('.cast').count()==q('.take').count()==52
+    assert pg.evaluate("pages.every(p=>p.querySelector('.cast')&&p.querySelector('.take')&&p.querySelector('h3'))")
+    q('#filecase').click()
+    assert 'Марина' in q('#helpBody').inner_text()
+    q('#helpClose').click()
+    navigate('ch1-3')
+    q('#ch1-3 [data-who=sales]').click()
+    assert 'не назначает срок' in q('#helpBody').inner_text()
+    q('#helpClose').click()
+    q('#dates button').nth(1).click()
+    assert 'Денис' in q('#dates .out').inner_text()
+    assert 'Анна отвечает тебе' in q('#ch1-3 .speech').nth(1).inner_text()
+    navigate('ch1-2')
+    assert q('#ch1-2 .mine-talk').count()==3
+    assert all(v.startswith('Марина') for v in q('#ch1-2 .speech:not(.mine-talk) b').all_inner_texts())
+    navigate('ch1-1')
     drawer();q('#plan').click();assert "6 ч 50 мин" in q('#helpBody').inner_text();q('#helpClose').click()
     drawer();q('#find').fill('маскиров')
     assert q('#results a').count()>0
@@ -56,7 +71,7 @@ def check(b,w,live=False):
     assert '4.2' in q('#list div').first.inner_text()
     navigate('run')
     for _ in range(6):q('#run .primary').click()
-    assert 'Подскажите' in q('#run .event').nth(4).inner_text()
+    assert 'Подскажи' in q('#run .event').nth(4).inner_text()
     q('#allowed').uncheck();q('#run .primary').click()
     assert 'отклонен' in q('#run .walk').inner_text()
     navigate('mask')
@@ -80,7 +95,7 @@ def check(b,w,live=False):
     if w==390 and not live:
         pg.screenshot(path='step.png')
     navigate('ch6-1')
-    el=q('#ch6-1 strong').first
+    el=q('#ch6-1 p strong').first
     el.scroll_into_view_if_needed()
     el.evaluate("""el=>{const s=getSelection(),r=document.createRange();r.selectNodeContents(el);s.removeAllRanges();s.addRange(r)}""")
     q('#tp-pop').wait_for()
@@ -114,3 +129,4 @@ if __name__=="__main__":
         else:
             for w in [1340,390,320,768]:check(browser,w)
         browser.close()
+
